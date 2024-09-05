@@ -1,1 +1,1 @@
-customerportal.shriramhousing.in
+https://uno.shriramhousing.me/SHFLuno/Images
