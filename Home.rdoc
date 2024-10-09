@@ -1,8 +1,0 @@
-Client-Side Storage of Sensitive Data
-Memory Analysis
-Binary and DLL Manipulation
-Reverse Engineering & Decompilation
-Local Privilege Escalation
-Registry Abuse
-API Security
-Code Injection & Scripting
