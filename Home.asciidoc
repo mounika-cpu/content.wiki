@@ -102,3 +102,29 @@ Mitigation Recommendations:
 ✅ Session & API Security: Implement nonce tokens to prevent repeated automated submissions.
 ✅ Monitoring & Logging: Track suspicious activities like rapid view creation and flag potential abuse.
 
+
+
+Issue: Unauthorized Access to Icons Directory
+Description:
+In the application, the icons directory is accessible directly via a web browser, allowing an attacker to view and download all available icons. However, other directories remain restricted. This indicates a misconfigured directory listing or inconsistent access controls on the server.
+
+Impact:
+Information Disclosure: Attackers can enumerate available icons, which may reveal internal naming conventions or sensitive metadata.
+Potential Path Traversal: If misconfigured, an attacker might attempt to access other restricted files by manipulating paths.
+Security Misconfiguration: Indicates possible inconsistent permission settings, which might exist in other parts of the application.
+Steps to Reproduce:
+Open a browser and navigate to https://example.com/icons/.
+Observe that all icon files are listed and accessible.
+Attempt to access other directories (https://example.com/private/, /config/, etc.) and notice they return 403 Forbidden or other restrictions.
+If the server allows directory traversal, try accessing https://example.com/icons/../../config.php to check for further vulnerabilities.
+Mitigation Recommendations:
+✅ Disable Directory Listing: Modify the web server configuration to prevent listing directory contents.
+
+Apache: Add Options -Indexes to the .htaccess file or httpd.conf.
+NGINX: Set autoindex off; in the configuration.
+✅ Enforce Proper Access Controls: Ensure only authorized users or application logic can fetch icons.
+
+✅ Implement Proper File Permissions: Restrict access to only necessary files and limit public exposure.
+
+✅ Security Headers: Add X-Content-Type-Options: nosniff and Content-Security-Policy: default-src 'self' to prevent unauthorized loading of files.
+
