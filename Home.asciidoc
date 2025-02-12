@@ -128,3 +128,26 @@ NGINX: Set autoindex off; in the configuration.
 
 ✅ Security Headers: Add X-Content-Type-Options: nosniff and Content-Security-Policy: default-src 'self' to prevent unauthorized loading of files.
 
+Issue: Session Not Invalidated After Logout
+Description:
+In the application, after logging out, the same session ID remains valid, allowing unauthorized access. This indicates that session termination is not properly handled, leading to session persistence even after a user logs out.
+
+Impact:
+Session Hijacking: If an attacker steals a session token, they can reuse it even after the user logs out.
+Unauthorized Access: A logged-out user (or attacker) can continue making requests using the old session ID.
+Failure to Enforce Security Standards: Violates OWASP best practices, making the application vulnerable to replay attacks.
+Steps to Reproduce:
+Login to the application as a valid user.
+Capture the session ID (Cookie: session=<session_id>) using Burp Suite or browser dev tools.
+Logout from the application.
+Resend a request using the previously captured session ID.
+Observe that the request is still processed successfully, meaning the session is still valid.
+Mitigation Recommendations:
+✅ Invalidate Sessions on Logout: Ensure that when a user logs out, the backend removes or invalidates the session.
+
+If using JWT, add a server-side revocation mechanism.
+If using Session IDs, delete the session from the database/server.
+✅ Regenerate Session on Login: When a user logs in, create a new session ID instead of reusing the old one.
+
+✅ Implement Session Expiry: Configure session timeouts after a period of inactivity (e.g., 15 minutes).
+
