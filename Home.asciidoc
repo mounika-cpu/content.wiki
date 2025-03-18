@@ -1,7 +1,6 @@
-Description:
-The application allows users to upload files, but it fails to properly validate file extensions. By intercepting the upload request using Burp Suite, changing the file extension (e.g., .exe to .jpg), and sending the modified request, the executable file gets uploaded successfully. This vulnerability can lead to remote code execution (RCE) and malware distribution.
+It's unusual for enterprise applications to remain unsigned, as this poses security and integrity risks. Ideally, all internal executables should be digitally signed to ensure trustworthiness and prevent tampering.
 
-Impact:
-Malware Injection - Attackers can upload malicious executables and trick users into downloading them.
-Remote Code Execution (RCE) - If the application processes the uploaded file, it may lead to command execution on the server.
-Webshell Deployment - Attackers can upload webshells (e.g., .php, .aspx, .jsp) and gain unauthorized access to the server.
+Key Points to Consider:
+Security Risk: Unsigned executables can be modified or replaced by malicious actors.
+Compliance & Best Practices: Many security frameworks (NIST, CIS, ISO 27001) recommend signing binaries to prevent unauthorized execution.
+Code Signing Keys: If Morgan Stanley has an internal Certificate Authority (CA), there might be signing keys available for developers to use.
