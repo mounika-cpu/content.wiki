@@ -8,68 +8,68 @@ Code Signing Keys: If Morgan Stanley has an internal Certificate Authority (CA),
 Search for the following functions (possible RCE risks):
 
 
-BinaryFormatter.Deserialize
-LosFormatter.Deserialize
-SoapFormatter.Deserialize
-JavaScriptSerializer.Deserialize
-DataContractSerializer.ReadObject
-NetDataContractSerializer.Deserialize
-XmlSerializer.Deserialize
+. BinaryFormatter.Deserialize
+. LosFormatter.Deserialize
+. SoapFormatter.Deserialize
+. JavaScriptSerializer.Deserialize
+. DataContractSerializer.ReadObject
+. NetDataContractSerializer.Deserialize
+. XmlSerializer.Deserialize
 
-Search for common credential storage patterns:
+. Search for common credential storage patterns:
 
-Edit
-password
-pwd
-user
-admin
-apikey
-connectionString
-Data Source=
-Server=
-Encrypt=False
+. Edit
+. password
+. pwd
+. user
+. admin
+. apikey
+. connectionString
+. Data Source=
+. Server=
+. Encrypt=False
 
-Search for weak hashing algorithms:
+. Search for weak hashing algorithms:
 
-MD5CryptoServiceProvider
-SHA1CryptoServiceProvider
-RNGCryptoServiceProvider
-DESCryptoServiceProvider
-RC2CryptoServiceProvider
-TripleDESCryptoServiceProvider
+. MD5CryptoServiceProvider
+. SHA1CryptoServiceProvider
+. RNGCryptoServiceProvider
+. DESCryptoServiceProvider
+. RC2CryptoServiceProvider
+. TripleDESCryptoServiceProvider
 
-Search for unsafe DLL loading functions
-LoadLibrary
-LoadLibraryEx
-Assembly.Load
-Assembly.LoadFrom
-Assembly.LoadFile
-DllImport
-GetProcAddress
+. Search for unsafe DLL loading functions
+. LoadLibrary
+. LoadLibraryEx
+. Assembly.Load
+. Assembly.LoadFrom
+. Assembly.LoadFile
+. DllImport
+. GetProcAddress
 
-Search for file system and registry modifications:
+. Search for file system and registry modifications:
 
-WriteAllText
-WriteAllBytes
-AppendAllText
-SetValue
-Registry.LocalMachine
-Registry.SetValue
+. WriteAllText
+. WriteAllBytes
+. AppendAllText
+. SetValue
+. Registry.LocalMachine
+. Registry.SetValue
 
-Search for anti-debugging and obfuscation:
+. Search for anti-debugging and obfuscation:
 
-Debugger.IsAttached
-Debugger.Break
-Process.EnterDebugMode
-CheckRemoteDebuggerPresent
-AntiTamper
+. Debugger.IsAttached
+. Debugger.Break
+. Process.EnterDebugMode
+. CheckRemoteDebuggerPresent
+. AntiTamper
 
-Unsafe Reflection & Code Execution
-MethodInfo.Invoke
-Type.GetType
-Activator.CreateInstance
-AppDomain.ExecuteAssembly
-DynamicInvoke
-Assembly.CreateInstance
+. Unsafe Reflection & Code Execution
+. MethodInfo.Invoke
+. Type.GetType
+. Activator.CreateInstance
+. AppDomain.ExecuteAssembly
+. DynamicInvoke
+. Assembly.CreateInstance
 
 
