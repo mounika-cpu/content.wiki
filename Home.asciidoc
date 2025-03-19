@@ -72,4 +72,44 @@ Search for the following functions (possible RCE risks):
 . DynamicInvoke
 . Assembly.CreateInstance
 
+Hi Team,
+
+Good day!
+
+Please find the daily status update below.
+
+Completed:
+Below functionalities and test cases are completed:
+
+Process monitoring using Sysinternals (Process Explorer, Process Monitor)
+Network traffic analysis using Wireshark and TCPView
+Decompilation and static analysis using dotPeek
+Progress:
+Testing is in progress for the Planet Thick Client Application. Today, we covered the following areas:
+
+Functionalities:
+Executable Analysis – Identified .NET framework version and dependencies
+Memory and Registry Analysis – Inspected for sensitive information
+Test Cases:
+Binary Decompilation & Code Review – Extracted readable source code (Completed)
+String & Hardcoded Secrets Analysis – Searching for passwords, API keys (In Progress)
+DLL Injection & Hooking – Testing for runtime manipulations (In Progress)
+Privilege Escalation Tests – Identifying potential misconfigurations (In Progress)
+Anti-Debugging & Obfuscation Checks – Analyzing if protection mechanisms exist (Planned)
+No additional vulnerabilities have been identified for today.
+
+Planned:
+Continue dynamic debugging with dnSpy
+Perform man-in-the-middle attacks for API requests
+Investigate SQL queries or internal file read/write operations
+Issues/Concerns:
+The application is read-only, limiting direct input-based testing.
+Requires further debugging & hooking to test API calls and backend communications.
+Questions: NA
+Upcoming Holidays: NA
+
+Please keep me posted if anything is required from my end.
+
+
+
 
