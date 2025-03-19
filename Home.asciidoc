@@ -10,4 +10,10 @@ I need admin permissions for VAPT testing of the Planet application. My EON ID i
 BinaryFormatter.Deserialize()
 MD5CryptoServiceProvider() or SHA1CryptoServiceProvider().
 
-LoadLibrary(), Assembly.Load(), or DllImport().
+Extract Hardcoded Credentials	password, key, token	Steal credentials from source code	Use environment variables
+Bypass Authentication	AuthenticateUser()	Modify login logic	Use server-side authentication
+Extract API Endpoints	HttpClient, apiUrl	Test APIs for IDOR	Use authentication for APIs
+Modify File Operations	File.ReadAllText()	Modify config.txt	Validate file paths
+Find SQL Injection	SELECT * FROM users WHERE	Inject admin' --	Use parameterized queries
+Bypass License Checks	CheckLicense()	Modify return false → return true	Use server-side verification
+Break Encryption	Convert.ToBase64String()	Decode Base64 passwords	Use strong encryption (bcrypt, PBKDF2)
