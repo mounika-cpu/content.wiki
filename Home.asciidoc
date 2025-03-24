@@ -72,20 +72,23 @@ Search for the following functions (possible RCE risks):
 . DynamicInvoke
 . Assembly.CreateInstance
 
-Analyzed Error Message:
-Identified exposure of .NET SOAP API Endpoint (ktcp://wisewzuat:9009)
-Found potential SQL query disclosure in error logs.
-UUID-based report identifiers may allow unauthorized data access.
-Developed Payloads for Testing:
-SQL Injection: ' OR 1=1--, UNION SELECT null,@@version--
-SOAP Parameter Tampering: <urn:StartDate>' OR '1'='1</urn:StartDate>
-Path Traversal: ../../../../etc/passwd
-UUID Enumeration: Testing session prediction & privilege escalation.
-🚀 In Progress:
-Testing SQL Injection in report filters & API requests.
-Checking API security (intercepting SOAP requests with Burp Suite).
-Validating Path Traversal by testing local file retrieval.
+Procmon Analysis on Planet Application
 
+Log File Storage Analysis: Checked for plaintext credentials in log files.
+
+Registry Monitoring: Verified if the application creates auto-start registry entries (Persistence risk).
+
+Network Activity Tracking: Captured API calls to wisewzuat:9009 for unencrypted credentials.
+
+DLL Hijacking Investigation: Identified missing .DLL files that could allow malicious DLL injection.
+
+Privilege Escalation Checks: Monitored if the application attempts to run with admin rights.
+
+Nmap & Wireshark Setup & Testing
+
+Scanned open ports (9009/tcp) and detected services.
+
+Captured and analyzed network packets (no unencrypted sensitive data found so far).
 
 
 
