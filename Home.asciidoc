@@ -1,361 +1,361 @@
-++🔍 Security Search Keywords for Code Review
-1️⃣ Hardcoded Credentials & Secrets
-🔹 Search for passwords, API keys, tokens, and sensitive data storage
+. ++🔍 Security Search Keywords for Code Review
+. 1️⃣ Hardcoded Credentials & Secrets
+. 🔹 Search for passwords, API keys, tokens, and sensitive data storage
 
-bash
-Copy
-Edit
-password
-pwd
-passwd
-secret
-token
-apikey
-auth
-authentication
-bearer
-jwt
-encryptionKey
-privateKey
-connectionString
-db_password
-db_user
-ftp_password
-ftp_user
-smtp_password
-smtp_user
-✅ Check for:
-
-Hardcoded passwords in .config or .env files.
-
-Base64-encoded secrets (dXNlcjpwYXNzd29yZA==) that attackers can decode.
-
-2️⃣ SQL Injection & Database Security
-🔹 Search for unsafe SQL queries & database access
-
-bash
-Copy
-Edit
-SELECT
-INSERT
-UPDATE
-DELETE
-DROP
-ALTER
-EXEC
-EXECUTE
-sp_executesql
-ExecuteQuery
-ExecuteScalar
-ExecuteNonQuery
-query
-sql
-cursor
-fetch
-rollback
-commit
-DB.Query
-DB.Execute
-dynamicQuery
-rawQuery
-concat
-✅ Check for:
-
-Concatenated SQL queries ("SELECT * FROM users WHERE username = '" + userInput + "'").
-
-Queries using string interpolation instead of prepared statements.
-
-3️⃣ API Security & Web Requests
-🔹 Search for insecure API calls & web requests
-
-bash
-Copy
-Edit
-HttpClient
-WebRequest
-WebClient
-RestClient
-fetch
-axios
-curl
-XMLHttpRequest
-$.ajax
-openConnection
-setRequestHeader
-sendRequest
-api_key
-api_secret
-apiToken
-Bearer
-Authorization
-JWT
-OAuth
-✅ Check for:
-
-Unencrypted HTTP requests (http:// instead of https://).
-
-APIs exposing sensitive data without authentication.
-
-4️⃣ File Handling & Path Traversal
-🔹 Search for unvalidated file operations
-
-bash
-Copy
-Edit
-File.Open
-File.ReadAllText
-File.ReadAllBytes
-File.WriteAllText
-File.WriteAllBytes
-File.AppendAllText
-File.AppendAllLines
-StreamReader
-StreamWriter
-OpenFile
-SaveFile
-LoadFile
-CreateFile
-DeleteFile
-Path.Combine
-Path.GetFullPath
-System.IO
-✅ Check for:
-
-Unvalidated user input used in file paths (File.ReadAllText(userInput)).
-
-Path traversal (../../../etc/passwd).
-
-5️⃣ Privilege Escalation & System Commands
-🔹 Search for process execution and privilege escalation attempts
-
-bash
-Copy
-Edit
-Process.Start
-System.Diagnostics.Process
-ShellExecute
-Runtime.exec
-cmd.exe
-powershell.exe
-bash
-sh
-sudo
-chmod
-chown
-net user
-net localgroup
-taskkill
-schtasks
-wmic
-reg add
-reg delete
-✅ Check for:
-
-Executing system commands (cmd.exe /c net user admin /add).
-
-Scripts modifying user permissions (sudo chmod 777).
-
-6️⃣ DLL Injection & Hijacking
-🔹 Search for unsafe dynamic library loading
-
-bash
-Copy
-Edit
-LoadLibrary
-LoadLibraryEx
-GetProcAddress
-Assembly.Load
-Assembly.LoadFile
-Assembly.LoadFrom
-DllImport
-Marshal.GetDelegateForFunctionPointer
-VirtualAlloc
-VirtualProtect
-CreateRemoteThread
-WriteProcessMemory
-✅ Check for:
-
-Loading unsigned DLLs (LoadLibrary("C:\\Temp\\malware.dll")).
-
-Injection points for malware execution.
-
-7️⃣ Registry Manipulation (Persistence)
-🔹 Search for registry modifications that can be abused for persistence
-
-bash
-Copy
-Edit
-RegOpenKey
-RegOpenKeyEx
-RegSetValue
-RegSetValueEx
-RegDeleteKey
-RegDeleteValue
-Registry.CurrentUser
-Registry.LocalMachine
-HKEY_LOCAL_MACHINE
-HKEY_CURRENT_USER
-RunOnce
-Run
-Startup
-Software\Microsoft\Windows\CurrentVersion\Run
-Software\Microsoft\Windows\CurrentVersion\RunOnce
-✅ Check for:
-
-Adding auto-start registry keys (HKCU\Software\Microsoft\Windows\CurrentVersion\Run\Planet.exe).
-
-8️⃣ Cryptographic Weaknesses
-🔹 Search for weak or insecure cryptographic functions
-
-bash
-Copy
-Edit
-MD5CryptoServiceProvider
-SHA1CryptoServiceProvider
-DES
-RC2
-TripleDES
-RNGCryptoServiceProvider
-GenerateKey
-GenerateIV
-Base64
-Convert.ToBase64String
-Convert.FromBase64String
-Encoding.UTF8.GetBytes
-✅ Check for:
-
-Weak encryption algorithms (MD5, SHA1, DES).
-
-Base64 encoding used for encryption instead of real cryptographic functions.
-
-9️⃣ Hardcoded Paths & Environment Variables
-🔹 Search for fixed file paths & environment variable misuse
-
-bash
-Copy
-Edit
-C:\Users\
-C:\Windows\
-/home/
-/etc/
-/var/log/
-/tmp/
-$HOME
-$PATH
-$USER
-System.getenv
-Environment.GetEnvironmentVariable
-✅ Check for:
-
-Storing sensitive files in C:\Temp\, /tmp/, or other insecure locations.
-
-🔟 Debugging & Anti-Tampering
-🔹 Search for anti-debugging and reverse engineering protection
-
-bash
-Copy
-Edit
-Debugger.IsAttached
-CheckRemoteDebuggerPresent
-NtQueryInformationProcess
-IsDebuggerPresent
-antiTamper
-obfuscate
-vmProtect. ----
-
-----
-
-It's unusual for enterprise applications to remain unsigned, as this poses security and integrity risks. Ideally, all internal executables should be digitally signed to ensure trustworthiness and prevent tampering.
-
-Key Points to Consider:
-Security Risk: Unsigned executables can be modified or replaced by malicious actors.
-Compliance & Best Practices: Many security frameworks (NIST, CIS, ISO 27001) recommend signing binaries to prevent unauthorized execution.
-Code Signing Keys: If Morgan Stanley has an internal Certificate Authority (CA), there might be signing keys available for developers to use.
-
-Search for the following functions (possible RCE risks):
-
-
-. BinaryFormatter.Deserialize
-. LosFormatter.Deserialize
-. SoapFormatter.Deserialize
-. JavaScriptSerializer.Deserialize
-. DataContractSerializer.ReadObject
-. NetDataContractSerializer.Deserialize
-. XmlSerializer.Deserialize
-
-. Search for common credential storage patterns:
-
+. bash
+. Copy
 . Edit
 . password
 . pwd
-. user
-. admin
+. passwd
+. secret
+. token
 . apikey
+. auth
+. authentication
+. bearer
+. jwt
+. encryptionKey
+. privateKey
 . connectionString
-. Data Source=
-. Server=
-. Encrypt=False
+. db_password
+. db_user
+. ftp_password
+. ftp_user
+. smtp_password
+. smtp_user
+. ✅ Check for:
 
-. Search for weak hashing algorithms:
+. Hardcoded passwords in .config or .env files.
 
-. MD5CryptoServiceProvider
-. SHA1CryptoServiceProvider
-. RNGCryptoServiceProvider
-. DESCryptoServiceProvider
-. RC2CryptoServiceProvider
-. TripleDESCryptoServiceProvider
+. Base64-encoded secrets (dXNlcjpwYXNzd29yZA==) that attackers can decode.
 
-. Search for unsafe DLL loading functions
+. 2️⃣ SQL Injection & Database Security
+. 🔹 Search for unsafe SQL queries & database access
+
+. bash
+. Copy
+. Edit
+. SELECT
+. INSERT
+. UPDATE
+. DELETE
+. DROP
+. ALTER
+. EXEC
+. EXECUTE
+. sp_executesql
+. ExecuteQuery
+. ExecuteScalar
+. ExecuteNonQuery
+. query
+. sql
+. cursor
+. fetch
+. rollback
+. commit
+. DB.Query
+. DB.Execute
+. dynamicQuery
+. rawQuery
+. concat
+. ✅ Check for:
+
+. Concatenated SQL queries ("SELECT * FROM users WHERE username = '" + userInput + "'").
+
+. Queries using string interpolation instead of prepared statements.
+
+. 3️⃣ API Security & Web Requests
+. 🔹 Search for insecure API calls & web requests
+
+. bash
+. Copy
+. Edit
+. HttpClient
+. WebRequest
+. WebClient
+. RestClient
+. fetch
+. axios
+. curl
+. XMLHttpRequest
+. $.ajax
+. openConnection
+. setRequestHeader
+. sendRequest
+. api_key
+. api_secret
+. apiToken
+. Bearer
+. Authorization
+. JWT
+. OAuth
+. ✅ Check for:
+
+. Unencrypted HTTP requests (http:// instead of https://).
+
+. APIs exposing sensitive data without authentication.
+
+. 4️⃣ File Handling & Path Traversal
+. 🔹 Search for unvalidated file operations
+
+. bash
+. Copy
+. Edit
+. File.Open
+. File.ReadAllText
+. File.ReadAllBytes
+. File.WriteAllText
+. File.WriteAllBytes
+. File.AppendAllText
+. File.AppendAllLines
+. StreamReader
+. StreamWriter
+. OpenFile
+. SaveFile
+. LoadFile
+. CreateFile
+. DeleteFile
+. Path.Combine
+. Path.GetFullPath
+. System.IO
+. ✅ Check for:
+
+. Unvalidated user input used in file paths (File.ReadAllText(userInput)).
+
+. Path traversal (../../../etc/passwd).
+
+. 5️⃣ Privilege Escalation & System Commands
+. 🔹 Search for process execution and privilege escalation attempts
+
+. bash
+. Copy
+. Edit
+. Process.Start
+. System.Diagnostics.Process
+. ShellExecute
+. Runtime.exec
+. cmd.exe
+. powershell.exe
+. bash
+. sh
+. sudo
+. chmod
+. chown
+. net user
+. net localgroup
+. taskkill
+. schtasks
+. wmic
+. reg add
+. reg delete
+. ✅ Check for:
+
+. Executing system commands (cmd.exe /c net user admin /add).
+
+. Scripts modifying user permissions (sudo chmod 777).
+
+. 6️⃣ DLL Injection & Hijacking
+. 🔹 Search for unsafe dynamic library loading
+
+. bash
+. Copy
+. Edit
 . LoadLibrary
 . LoadLibraryEx
-. Assembly.Load
-. Assembly.LoadFrom
-. Assembly.LoadFile
-. DllImport
 . GetProcAddress
+. Assembly.Load
+. Assembly.LoadFile
+. Assembly.LoadFrom
+. DllImport
+. Marshal.GetDelegateForFunctionPointer
+. VirtualAlloc
+. VirtualProtect
+. CreateRemoteThread
+. WriteProcessMemory
+. ✅ Check for:
 
-. Search for file system and registry modifications:
+. Loading unsigned DLLs (LoadLibrary("C:\\Temp\\malware.dll")).
 
-. WriteAllText
-. WriteAllBytes
-. AppendAllText
-. SetValue
+. Injection points for malware execution.
+
+. 7️⃣ Registry Manipulation (Persistence)
+. 🔹 Search for registry modifications that can be abused for persistence
+
+. bash
+. Copy
+. Edit
+. RegOpenKey
+. RegOpenKeyEx
+. RegSetValue
+. RegSetValueEx
+. RegDeleteKey
+. RegDeleteValue
+. Registry.CurrentUser
 . Registry.LocalMachine
-. Registry.SetValue
+. HKEY_LOCAL_MACHINE
+. HKEY_CURRENT_USER
+. RunOnce
+. Run
+. Startup
+. Software\Microsoft\Windows\CurrentVersion\Run
+. Software\Microsoft\Windows\CurrentVersion\RunOnce
+. ✅ Check for:
 
-. Search for anti-debugging and obfuscation:
+. Adding auto-start registry keys (HKCU\Software\Microsoft\Windows\CurrentVersion\Run\Planet.exe).
 
+. 8️⃣ Cryptographic Weaknesses
+. 🔹 Search for weak or insecure cryptographic functions
+
+. bash
+. Copy
+. Edit
+. MD5CryptoServiceProvider
+. SHA1CryptoServiceProvider
+. DES
+. RC2
+. TripleDES
+. RNGCryptoServiceProvider
+. GenerateKey
+. GenerateIV
+. Base64
+. Convert.ToBase64String
+. Convert.FromBase64String
+. Encoding.UTF8.GetBytes
+. ✅ Check for:
+
+. Weak encryption algorithms (MD5, SHA1, DES).
+
+. Base64 encoding used for encryption instead of real cryptographic functions.
+
+. 9️⃣ Hardcoded Paths & Environment Variables
+. 🔹 Search for fixed file paths & environment variable misuse
+
+. bash
+. Copy
+. Edit
+. C:\Users\
+. C:\Windows\
+. /home/
+. /etc/
+. /var/log/
+. /tmp/
+. $HOME
+. $PATH
+. $USER
+. System.getenv
+. Environment.GetEnvironmentVariable
+. ✅ Check for:
+
+. Storing sensitive files in C:\Temp\, /tmp/, or other insecure locations.
+
+. 🔟 Debugging & Anti-Tampering
+. 🔹 Search for anti-debugging and reverse engineering protection
+
+. bash
+. Copy
+. Edit
 . Debugger.IsAttached
-. Debugger.Break
-. Process.EnterDebugMode
 . CheckRemoteDebuggerPresent
-. AntiTamper
+. NtQueryInformationProcess
+. IsDebuggerPresent
+. antiTamper
+. obfuscate
+. vmProtect. ----
 
-. Unsafe Reflection & Code Execution
-. MethodInfo.Invoke
-. Type.GetType
-. Activator.CreateInstance
-. AppDomain.ExecuteAssembly
-. DynamicInvoke
-. Assembly.CreateInstance
+. ----
 
-Procmon Analysis on Planet Application
+. It's unusual for enterprise applications to remain unsigned, as this poses security and integrity risks. Ideally, all internal executables should be digitally signed to ensure trustworthiness and prevent tampering.
 
-Log File Storage Analysis: Checked for plaintext credentials in log files.
+. Key Points to Consider:
+. Security Risk: Unsigned executables can be modified or replaced by malicious actors.
+. Compliance & Best Practices: Many security frameworks (NIST, CIS, ISO 27001) recommend signing binaries to prevent unauthorized execution.
+. Code Signing Keys: If Morgan Stanley has an internal Certificate Authority (CA), there might be signing keys available for developers to use.
 
-Registry Monitoring: Verified if the application creates auto-start registry entries (Persistence risk).
+. Search for the following functions (possible RCE risks):
 
-Network Activity Tracking: Captured API calls to wisewzuat:9009 for unencrypted credentials.
 
-DLL Hijacking Investigation: Identified missing .DLL files that could allow malicious DLL injection.
+. . BinaryFormatter.Deserialize
+. . LosFormatter.Deserialize
+. . SoapFormatter.Deserialize
+. . JavaScriptSerializer.Deserialize
+. . DataContractSerializer.ReadObject
+. . NetDataContractSerializer.Deserialize
+. . XmlSerializer.Deserialize
 
-Privilege Escalation Checks: Monitored if the application attempts to run with admin rights.
+. . Search for common credential storage patterns:
 
-Nmap & Wireshark Setup & Testing
+. . Edit
+. . password
+. . pwd
+. . user
+. . admin
+. . apikey
+. . connectionString
+. . Data Source=
+. . Server=
+. . Encrypt=False
 
-Scanned open ports (9009/tcp) and detected services.
+. . Search for weak hashing algorithms:
 
-Captured and analyzed network packets (no unencrypted sensitive data found so far).
+. . MD5CryptoServiceProvider
+. . SHA1CryptoServiceProvider
+. . RNGCryptoServiceProvider
+. . DESCryptoServiceProvider
+. . RC2CryptoServiceProvider
+. . TripleDESCryptoServiceProvider
+
+. . Search for unsafe DLL loading functions
+. . LoadLibrary
+. . LoadLibraryEx
+. . Assembly.Load
+. . Assembly.LoadFrom
+. . Assembly.LoadFile
+. . DllImport
+. . GetProcAddress
+
+. . Search for file system and registry modifications:
+
+. . WriteAllText
+. . WriteAllBytes
+. . AppendAllText
+. . SetValue
+. . Registry.LocalMachine
+. . Registry.SetValue
+
+. . Search for anti-debugging and obfuscation:
+
+. . Debugger.IsAttached
+. . Debugger.Break
+. . Process.EnterDebugMode
+. . CheckRemoteDebuggerPresent
+. . AntiTamper
+
+. . Unsafe Reflection & Code Execution
+. . MethodInfo.Invoke
+. . Type.GetType
+. . Activator.CreateInstance
+. . AppDomain.ExecuteAssembly
+. . DynamicInvoke
+. . Assembly.CreateInstance
+
+. Procmon Analysis on Planet Application
+
+. Log File Storage Analysis: Checked for plaintext credentials in log files.
+
+. Registry Monitoring: Verified if the application creates auto-start registry entries (Persistence risk).
+
+. Network Activity Tracking: Captured API calls to wisewzuat:9009 for unencrypted credentials.
+
+. DLL Hijacking Investigation: Identified missing .DLL files that could allow malicious DLL injection.
+
+. Privilege Escalation Checks: Monitored if the application attempts to run with admin rights.
+
+. Nmap & Wireshark Setup & Testing
+
+. Scanned open ports (9009/tcp) and detected services.
+
+. Captured and analyzed network packets (no unencrypted sensitive data found so far).
 
 
 
