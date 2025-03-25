@@ -1,4 +1,4 @@
-🔍 Security Search Keywords for Code Review
+++🔍 Security Search Keywords for Code Review
 1️⃣ Hardcoded Credentials & Secrets
 🔹 Search for passwords, API keys, tokens, and sensitive data storage
 
