@@ -1,15 +1,3 @@
-tatic Code Analysis on Planet Application Source Code
+Using DotPeek for Reverse Engineering
 
-Hardcoded Credentials: Searched for passwords, API keys, and database credentials in code.
-
-SQL Injection Analysis: Identified raw SQL queries using concatenation instead of parameterized queries.
-
-API Security Checks: Reviewed HTTP requests, authentication mechanisms, and token handling.
-
-File Handling & Path Traversal: Checked for unsafe file operations (File.ReadAllText(userInput)).
-
-DLL Injection & Hijacking: Identified potential DLL sideloading risks (LoadLibrary("C:\\Temp\\malicious.dll")).
-
-Privilege Escalation Risks: Checked for registry modifications and process execution (cmd.exe /c net user admin /add).
-
-Weak Encryption Detection: Identified use of MD5/SHA1 and insecure Base64 encoding for data protection.
+Decompile the application’s binaries to analyze hardcoded credentials, API keys, encryption methods, and business logic.
