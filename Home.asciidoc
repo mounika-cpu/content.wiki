@@ -1,3 +1,27 @@
-Using DotPeek for Reverse Engineering
+Vulnerability: Improper Error Handling in Planet Application
+Description:
+Improper error handling occurs when an application exposes detailed error messages to users, which may contain sensitive system information, stack traces, database queries, or internal logic details. In the Planet application, when entering old dates, the system displayed raw error messages instead of user-friendly responses. Additionally, when executing queries with old dates, the query runs for more than an hour, indicating inefficient query execution and potential denial-of-service (DoS) risks.
 
-Decompile the application’s binaries to analyze hardcoded credentials, API keys, encryption methods, and business logic.
+Impact:
+Information Disclosure: Attackers can gain insights into the application's internal workings, including database structure, file paths, and API endpoints.
+
+Privilege Escalation: If error messages expose authentication or session-related details, attackers may exploit them to gain higher privileges.
+
+Exploitation of Security Weaknesses: Exposed SQL queries, stack traces, or configuration files could help attackers craft targeted exploits, leading to SQL injection, directory traversal, or other attacks.
+
+Denial-of-Service (DoS) Risk: Queries running for excessive durations can cause high CPU and memory consumption, potentially leading to application downtime or degraded performance.
+
+Mitigation:
+✅ Generic Error Messages: Display user-friendly messages like "An unexpected error occurred. Please try again later." instead of detailed stack traces.
+✅ Proper Exception Handling: Implement try-catch blocks and use centralized error logging mechanisms.
+✅ Disable Debug Mode in Production: Ensure debugging and verbose logging are disabled in production environments.
+✅ Log Errors Securely: Store errors in secure log files with restricted access instead of displaying them on the UI.
+✅ Validate Input Properly: Prevent invalid input from reaching critical parts of the application to reduce exceptions.
+✅ Optimize Database Queries:
+
+Implement query timeouts to prevent long-running queries from overloading the system.
+
+Use indexing and database optimization techniques to improve performance.
+
+Restrict date ranges in queries to prevent execution on excessively large datasets.
+✅ Implement Rate Limiting: Prevent excessive queries from being executed by the same user within a short time frame.
