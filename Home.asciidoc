@@ -1,2 +1,1 @@
-https://www.cvedetails.com/cve/CVE-2015-6099/
-https://www.cvedetails.com/cve/CVE-2015-2504/
+Requesting the access to retest previously identified vulnerabilities in the MSP application 
