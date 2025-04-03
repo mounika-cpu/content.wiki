@@ -1,41 +1,25 @@
-1. SQL Injection & Sensitive Information Disclosure
+1. Insecure URL Usage (HTTP Instead of HTTPS)
 Description:
-The configuration file contains hardcoded SQL queries such as:
+The configuration file contains multiple URLs using HTTP instead of HTTPS, such as:
 
 xml
 Copy
 Edit
-<add key="GetRTSClosedSql" value="SELECT date_occurs FROM ODESSADb..OdessaKeywordsTb WHERE keyword = 'TSCLOSE' ORDER BY date_occurs DESC" />
-Storing raw SQL queries in configuration files exposes the database structure and query logic to anyone with file access. Additionally, other configuration values, like:
-
-xml
-Copy
-Edit
-<add key="RuntimeReportDefinitionsFolder" value="My Documents\OmegaSuite\IQ+\RuntimeReportDefinitions" />
-disclose internal directory structures, which could be exploited in directory traversal attacks.
-
-If the application concatenates user input directly into these queries, it becomes vulnerable to SQL Injection, allowing attackers to manipulate database queries.
+<add key="ApproveUrl" value="http://aspnet2qa-na.ms.com/WiseAppSvcTD/Approve.aspx" />
+<add key="RejectUrl" value="http://aspnet2qa-na.ms.com/WiseAppSvcTD/Reject.aspx" />
+<add key="Cnc_TEST16_URL" value="http://cognosanalytics.ms.com/ibmcognos/bi/?pathRef=..." />
+<add key="Cnc_UAT1_URL" value="http://cognosanalytics.ms.com/ibmcognos/bi/?pathRef=..." />
+<add key="Cnc_PROD_URL" value="http://cognosanalytics.ms.com/ibmcognos/bi/?pathRef=..." />
+Using HTTP instead of HTTPS exposes transmitted data to Man-in-the-Middle (MITM) attacks, where attackers can intercept and modify sensitive data.
 
 Impact:
-Unauthorized database access or modification (SQL Injection).
+Data Interception: Attackers can steal login credentials, session tokens, and sensitive data.
 
-Data leaks revealing internal table/column names.
+Session Hijacking: Users might unknowingly communicate over an insecure connection.
 
-File system exposure, aiding in path traversal attacks.
-
-Potential full database compromise if an attacker injects malicious SQL payloads.
+Unauthorized Modification: Attackers can alter responses from the server (e.g., injecting malicious content).
 
 Mitigation:
-✔ Use parameterized queries instead of inline SQL. Example in C#:
-
-csharp
-Copy
-Edit
-using (SqlCommand cmd = new SqlCommand("SELECT date_occurs FROM ODESSADb..OdessaKeywordsTb WHERE keyword = @keyword ORDER BY date_occurs DESC", conn))
-{
-    cmd.Parameters.AddWithValue("@keyword", userInput);
-    SqlDataReader reader = cmd.ExecuteReader();
-}
-✔ Remove hardcoded SQL from configuration files and store them in a secure backend.
-✔ Restrict file permissions so only authorized users can access app.config.
-✔ Use encryption for sensitive configuration values (e.g., ASP.NET Data Protection API).
+✔ Enforce HTTPS: Update URLs to use HTTPS instead of HTTP.
+✔ Use HSTS (Strict-Transport-Security): Ensure servers enforce HTTPS for all connections.
+✔ Certificate Validation: Verify SSL certificates to prevent man-in-the-middle attacks.
