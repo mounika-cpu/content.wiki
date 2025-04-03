@@ -1,1 +1,41 @@
-I would like to inform you that the request for application access to retest vulnerabilities in the MSP application has been successfully raised. The request ID is 3789.
+1. SQL Injection & Sensitive Information Disclosure
+Description:
+The configuration file contains hardcoded SQL queries such as:
+
+xml
+Copy
+Edit
+<add key="GetRTSClosedSql" value="SELECT date_occurs FROM ODESSADb..OdessaKeywordsTb WHERE keyword = 'TSCLOSE' ORDER BY date_occurs DESC" />
+Storing raw SQL queries in configuration files exposes the database structure and query logic to anyone with file access. Additionally, other configuration values, like:
+
+xml
+Copy
+Edit
+<add key="RuntimeReportDefinitionsFolder" value="My Documents\OmegaSuite\IQ+\RuntimeReportDefinitions" />
+disclose internal directory structures, which could be exploited in directory traversal attacks.
+
+If the application concatenates user input directly into these queries, it becomes vulnerable to SQL Injection, allowing attackers to manipulate database queries.
+
+Impact:
+Unauthorized database access or modification (SQL Injection).
+
+Data leaks revealing internal table/column names.
+
+File system exposure, aiding in path traversal attacks.
+
+Potential full database compromise if an attacker injects malicious SQL payloads.
+
+Mitigation:
+✔ Use parameterized queries instead of inline SQL. Example in C#:
+
+csharp
+Copy
+Edit
+using (SqlCommand cmd = new SqlCommand("SELECT date_occurs FROM ODESSADb..OdessaKeywordsTb WHERE keyword = @keyword ORDER BY date_occurs DESC", conn))
+{
+    cmd.Parameters.AddWithValue("@keyword", userInput);
+    SqlDataReader reader = cmd.ExecuteReader();
+}
+✔ Remove hardcoded SQL from configuration files and store them in a secure backend.
+✔ Restrict file permissions so only authorized users can access app.config.
+✔ Use encryption for sensitive configuration values (e.g., ASP.NET Data Protection API).
