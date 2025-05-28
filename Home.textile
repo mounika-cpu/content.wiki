@@ -1,1 +1,3 @@
-I was on leave for 3 days due to a personal emergency. Additionally, the application could not be tested for 2 days due to a login issue. As a result, the overall testing timeline has been prolonged.
+Due to application inconsistencies and intermittent issues, we were unable to perform consistent testing over the past few days. We request an additional 2 days to complete the remaining test cases.
+
+We are targeting to complete the testing by 30th
