@@ -1,6 +1,1 @@
-Manage Participant Groups
-Manage Communication Groups
-Manage Smart Alerts
-Manage Grant UDFs
-Manage Purchase UDFs
-Manage Participant Prompts
+I was on leave for 3 days due to a personal emergency. Additionally, the application could not be tested for 2 days due to a login issue. As a result, the overall testing timeline has been prolonged.
