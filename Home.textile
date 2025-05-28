@@ -1,3 +1,18 @@
-Due to application inconsistencies and intermittent issues, we were unable to perform consistent testing over the past few days. We request an additional 2 days to complete the remaining test cases.
-
-We are targeting to complete the testing by 30th
+File Automation
+Set Trading Window
+Manage Trade Clearance
+Block Transaction Types
+Manage ESPP Enrollment Setup
+Create ESPP Enrollment Plan
+View/Edit ESPP Enrollment
+Plans
+Publish ESPP Enrollment
+Documents
+Enrollment File Settings
+Display of Purchase Confirms
+Manage Grant Agreements
+Define a Grant Package
+List Grant Packages
+Manage Grant Documents
+Manage PerformanceRestricted
+Stock Elections
