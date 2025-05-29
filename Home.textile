@@ -1,30 +1,35 @@
-Title: Lack of File Upload Rate Limiting
-📄 Description:
-It was observed that the application allows uploading files through a designated upload endpoint. By using tools like Burp Suite Intruder, an attacker can upload more than 300 files in a short duration without any restrictions. This behavior indicates the absence of proper rate limiting or upload quota controls on the file upload functionality.
+It was observed that the application has two user roles:
+
+User A (Googlepentest1): Has full permissions including preview and approval of documents.
+
+User B (pentestuser10): Has restricted permissions with no access to document preview functionality, and the related UI elements are hidden.
+
+However, when User B manually accesses the document preview URL (copied from User A's session), the document preview page renders partially or completely, even though the user lacks sufficient privileges. While the user cannot perform privileged actions (like approve), the exposure of document content itself is unauthorized.
+
+This indicates a missing server-side access control check for preview functionality — the current control is only enforced at the UI level (security through obscurity), which can be bypassed by knowing or guessing URLs.
 
 ⚠️ Impact:
-Storage exhaustion: May lead to server disk space being filled.
+Information Disclosure: Sensitive document content may be exposed to unauthorized users.
 
-Denial of Service (DoS): Can slow down or crash the application.
+Bypass of Role-based Access Controls: Business logic violation by accessing pages not intended for that role.
 
-Abuse of functionality: Attackers may use this to flood the system with malicious or junk files.
-
-Bypass of intended usage: A single user may abuse system resources meant for multiple users.
+Data Leakage: Potential violation of data privacy, compliance, or confidentiality policies.
 
 🛡️ Mitigation:
-Implement rate limiting on the upload endpoint.
+Enforce role-based access control (RBAC) at the server-side for every sensitive endpoint including previews.
 
-Enforce a maximum number of uploads per user/IP per day.
+Do not rely solely on front-end logic (e.g., hiding UI elements) for access control.
 
-Set maximum file size and total quota limits per user/account.
-
-Use CAPTCHA for repeated uploads to prevent automation.
-
-Log and monitor upload behavior to detect abuse.
+Implement authorization middleware that verifies if the logged-in user has the required role/permission for the document/resource.
 
 🧪 Proof of Concept (PoC) Steps:
-Step 1: Login to the application with a valid user.
-Step 2: Intercept a single file upload request using Burp Suite.
-Step 3: Send the request to Burp Intruder.
-Step 4: Configure the payloads to upload the same or different files multiple times.
-Step 5: Run the attack and observe that more than 300 files are uploaded without any restrictions or errors.
+Step 1: Login with Googlepentest1 and navigate to a document preview page.
+Step 2: Copy the URL of the preview page (e.g., /documents/preview?id=12345).
+Step 3: Logout and login with pentestuser10, a user without preview permissions.
+Step 4: Paste the previously copied URL in the browser.
+Step 5: Observe that the document preview page is accessible, although action buttons might be disabled.
+
+🔗 Reference Links:
+OWASP Broken Access Control
+
+CWE-284: Improper Access Control
