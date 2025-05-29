@@ -1,3 +1,4 @@
+Title: Lack of File Upload Rate Limiting
 📄 Description:
 It was observed that the application allows uploading files through a designated upload endpoint. By using tools like Burp Suite Intruder, an attacker can upload more than 300 files in a short duration without any restrictions. This behavior indicates the absence of proper rate limiting or upload quota controls on the file upload functionality.
 
@@ -27,8 +28,3 @@ Step 2: Intercept a single file upload request using Burp Suite.
 Step 3: Send the request to Burp Intruder.
 Step 4: Configure the payloads to upload the same or different files multiple times.
 Step 5: Run the attack and observe that more than 300 files are uploaded without any restrictions or errors.
-
-🔗 Reference Links:
-OWASP - Resource Exhaustion
-
-OWASP - Rate Limiting
