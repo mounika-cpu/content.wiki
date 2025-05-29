@@ -1,12 +1,5 @@
-It was observed that the application has two user roles:
 
-User A (Googlepentest1): Has full permissions including preview and approval of documents.
-
-User B (pentestuser10): Has restricted permissions with no access to document preview functionality, and the related UI elements are hidden.
-
-However, when User B manually accesses the document preview URL (copied from User A's session), the document preview page renders partially or completely, even though the user lacks sufficient privileges. While the user cannot perform privileged actions (like approve), the exposure of document content itself is unauthorized.
-
-This indicates a missing server-side access control check for preview functionality — the current control is only enforced at the UI level (security through obscurity), which can be bypassed by knowing or guessing URLs.
+It was observed that a low-privilege user without document preview rights could access the preview page by directly pasting the URL, indicating missing server-side access control.
 
 ⚠️ Impact:
 Information Disclosure: Sensitive document content may be exposed to unauthorized users.
