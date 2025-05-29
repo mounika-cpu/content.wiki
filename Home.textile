@@ -1,51 +1,34 @@
-Description:
-It was observed that the "Publish Company Documents" feature is vulnerable to insecure direct object reference (IDOR) and lacks proper server-side validation for document status. Two specific bypass scenarios were identified:
+📄 Description:
+It was observed that the application allows uploading files through a designated upload endpoint. By using tools like Burp Suite Intruder, an attacker can upload more than 300 files in a short duration without any restrictions. This behavior indicates the absence of proper rate limiting or upload quota controls on the file upload functionality.
 
-🔹 Case 1:
-After uploading a malicious PDF file, the file status showed "Failed to Scan", and only a Remove option was available (no Publish option). By capturing a valid publish request of an already approved file and replacing the corpLibId with that of the failed file, the application allowed publishing the malicious file, bypassing scanning and approval.
+⚠️ Impact:
+Storage exhaustion: May lead to server disk space being filled.
 
-🔹 Case 2:
-For files marked as "Requested" (which usually do not show any Publish or Remove options), capturing a valid publish request for another approved file and substituting the corpLibId of the requested file in the request resulted in unauthorized publishing of restricted documents.
+Denial of Service (DoS): Can slow down or crash the application.
 
-These issues indicate missing authorization and state validation checks on the backend when publishing documents.
+Abuse of functionality: Attackers may use this to flood the system with malicious or junk files.
 
-🎯 Impact:
-Malicious or unapproved documents can be published without scanning or proper validation.
-
-Violates document approval workflows and governance policies.
-
-May lead to malware distribution, data leaks, or reputational damage.
+Bypass of intended usage: A single user may abuse system resources meant for multiple users.
 
 🛡️ Mitigation:
-Enforce strict backend validation to ensure only documents with "Approved" status can be published.
+Implement rate limiting on the upload endpoint.
 
-Implement permission checks on corpLibId to restrict manipulation.
+Enforce a maximum number of uploads per user/IP per day.
 
-Avoid relying on client-side UI restrictions alone.
+Set maximum file size and total quota limits per user/account.
 
-Log and alert on any publish attempts of files in non-approved states.
+Use CAPTCHA for repeated uploads to prevent automation.
 
-Use cryptographic tokens or signed references for document actions.
+Log and monitor upload behavior to detect abuse.
 
 🧪 Proof of Concept (PoC) Steps:
-🔸 Case 1: Publishing a Failed-to-Scan File
-Step 1: Upload a malicious PDF file until its status is marked "Failed to Scan".
-Step 2: Capture a valid publish request for an approved document using a proxy tool (e.g., Burp Suite).
-Step 3: Replace the corpLibId of the approved file with the ID of the failed file.
-Step 4: Send the request.
-Step 5: The failed file gets published without passing any scan or approval.
+Step 1: Login to the application with a valid user.
+Step 2: Intercept a single file upload request using Burp Suite.
+Step 3: Send the request to Burp Intruder.
+Step 4: Configure the payloads to upload the same or different files multiple times.
+Step 5: Run the attack and observe that more than 300 files are uploaded without any restrictions or errors.
 
-🔸 Case 2: Publishing a Requested File
-Step 1: Identify a file in "Requested" state (no publish option in the UI).
-Step 2: Capture a valid publish request of an approved file.
-Step 3: Modify the corpLibId with the ID of the requested file.
-Step 4: Submit the modified request.
-Step 5: The requested file is published without authorization.
+🔗 Reference Links:
+OWASP - Resource Exhaustion
 
-🔗 References:
-OWASP Insecure Direct Object Reference (IDOR)
-
-OWASP Broken Access Control - A01:2021
-
-OWASP Unrestricted File Upload
-
+OWASP - Rate Limiting
