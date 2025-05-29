@@ -1,18 +1,51 @@
-File Automation
-Set Trading Window
-Manage Trade Clearance
-Block Transaction Types
-Manage ESPP Enrollment Setup
-Create ESPP Enrollment Plan
-View/Edit ESPP Enrollment
-Plans
-Publish ESPP Enrollment
-Documents
-Enrollment File Settings
-Display of Purchase Confirms
-Manage Grant Agreements
-Define a Grant Package
-List Grant Packages
-Manage Grant Documents
-Manage PerformanceRestricted
-Stock Elections
+Description:
+It was observed that the "Publish Company Documents" feature is vulnerable to insecure direct object reference (IDOR) and lacks proper server-side validation for document status. Two specific bypass scenarios were identified:
+
+🔹 Case 1:
+After uploading a malicious PDF file, the file status showed "Failed to Scan", and only a Remove option was available (no Publish option). By capturing a valid publish request of an already approved file and replacing the corpLibId with that of the failed file, the application allowed publishing the malicious file, bypassing scanning and approval.
+
+🔹 Case 2:
+For files marked as "Requested" (which usually do not show any Publish or Remove options), capturing a valid publish request for another approved file and substituting the corpLibId of the requested file in the request resulted in unauthorized publishing of restricted documents.
+
+These issues indicate missing authorization and state validation checks on the backend when publishing documents.
+
+🎯 Impact:
+Malicious or unapproved documents can be published without scanning or proper validation.
+
+Violates document approval workflows and governance policies.
+
+May lead to malware distribution, data leaks, or reputational damage.
+
+🛡️ Mitigation:
+Enforce strict backend validation to ensure only documents with "Approved" status can be published.
+
+Implement permission checks on corpLibId to restrict manipulation.
+
+Avoid relying on client-side UI restrictions alone.
+
+Log and alert on any publish attempts of files in non-approved states.
+
+Use cryptographic tokens or signed references for document actions.
+
+🧪 Proof of Concept (PoC) Steps:
+🔸 Case 1: Publishing a Failed-to-Scan File
+Step 1: Upload a malicious PDF file until its status is marked "Failed to Scan".
+Step 2: Capture a valid publish request for an approved document using a proxy tool (e.g., Burp Suite).
+Step 3: Replace the corpLibId of the approved file with the ID of the failed file.
+Step 4: Send the request.
+Step 5: The failed file gets published without passing any scan or approval.
+
+🔸 Case 2: Publishing a Requested File
+Step 1: Identify a file in "Requested" state (no publish option in the UI).
+Step 2: Capture a valid publish request of an approved file.
+Step 3: Modify the corpLibId with the ID of the requested file.
+Step 4: Submit the modified request.
+Step 5: The requested file is published without authorization.
+
+🔗 References:
+OWASP Insecure Direct Object Reference (IDOR)
+
+OWASP Broken Access Control - A01:2021
+
+OWASP Unrestricted File Upload
+
