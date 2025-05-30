@@ -1,3 +1,38 @@
-\af-master@020ae06e6b0\apps\entity\src\main\java\etrade\components\entity\MarqueeComponent.java
-\af-master@020ae06e6b0\apps\entapps\src\test\java\etrade\entapps\com\test\TestSearchAccounts.java 
+Title: Sensitive API Information Exposed in Public Source Code
+📝 Description:
+It was observed that the application's pre-login page source code contains hardcoded sensitive API information, including the API HOST and KEY. Exposing such credentials in client-side code allows any user (including unauthenticated users) to view and potentially misuse these values.
 
+🎯 Impact:
+API Key Abuse: Attackers can use the exposed API key to make unauthorized API requests.
+
+Environment Exposure: The internal API host (corpservicehome.uat.etrade.com) reveals UAT infrastructure details.
+
+Reputation & Financial Risks: Depending on the key's permissions, misuse may result in data leaks or service disruption.
+
+🛡️ Mitigation:
+Never expose sensitive credentials like API keys in client-side code.
+
+Move API keys to secure server-side storage and proxy requests through the backend.
+
+Rotate the exposed key immediately and monitor for any unusual usage.
+
+Apply rate-limiting and authentication to API endpoints.
+
+🧪 PoC Steps:
+Step 1: Open browser DevTools on the login page.
+Step 2: Go to the "Sources" or "Network" tab and inspect JavaScript files.
+Step 3: Identify hardcoded config object:
+
+javascript
+Copy
+Edit
+api: {
+  HOST: "https://corpservicehome.uat.etrade.com:443",
+  KEY: "1c9651aa88c7e186314ff13192208637"
+}
+Step 4: Use tools like Postman/cURL to make unauthorized API requests using the exposed key.
+
+🔗 Reference Links:
+OWASP API Security Top 10 - API3:2019 - Excessive Data Exposure
+
+Google - Exposing Secrets in Source Code
