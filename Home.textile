@@ -1,45 +1,51 @@
-Title: Password Transmitted in Clear Text Over Encrypted Channel
+
+Title: Improper Input Validation in File Listing Endpoint Leads to Unauthorized File Access
 Description:
-It was observed that during the login and password change functionalities, the application transmits the user's password in clear text within the request body. Although the application is served over HTTPS, transmitting clear text passwords without additional encryption (e.g., hashing on the client side) can expose credentials if HTTPS is improperly implemented or if SSL/TLS is terminated early at a load balancer.
+It was observed that the application provides a "Drop-off Files" feature where users can view recently uploaded or dropped-off files. Additionally, a "Daily Files" view shows only files created on that day. While both features work correctly under normal use, injecting special characters such as %20, %20@version%20, or similar payloads into the URL for the "Daily Files" endpoint causes the system to return dropped-off files instead of just daily files.
+
+This behavior suggests improper input validation and route handling logic on the server side. The application is not properly sanitizing or interpreting URL-encoded characters, which leads to unintended access to broader file listings.
 
 Impact:
-Credentials are vulnerable to exposure if HTTPS is stripped (e.g., in a man-in-the-middle (MITM) attack on improperly configured systems).
+Unauthorized access to files outside the intended scope (e.g., accessing "drop-off" files while viewing "daily files").
 
-If the request is captured in logs, debugging tools, or improperly secured endpoints, the password is directly exposed.
+May potentially expose sensitive or restricted documents to users who should not have access.
 
-Increases risk if SSL certificates are misconfigured or a weak TLS version is in use.
+Input manipulation in URL parameters can lead to route confusion or logic bypasses, increasing the attack surface.
 
 CVSS (Estimated):
-Base Score: 6.1 (Medium)
-Vector: AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
+Base Score: 5.3 (Medium)
+Vector: AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N
 
 Mitigation:
-Ensure that HTTPS is enforced throughout the application and HSTS is enabled.
+Implement strict input validation and sanitization on URL parameters.
 
-Avoid transmitting passwords in plain text format even within HTTPS — consider client-side hashing/encryption for highly sensitive environments.
+Enforce proper access control checks on the server side for every resource request.
 
-Perform a TLS configuration audit to confirm strong cipher usage and proper termination.
+Apply routing sanitization to handle malformed or encoded input correctly.
 
-Sanitize and avoid logging request bodies that contain credentials.
+Avoid allowing URL manipulation to affect the behavior of resource listing APIs.
 
 PoC Steps:
-Step 1: Open Burp Suite and intercept the login request.
-Step 2: Navigate to the login or password change page on the application.
-Step 3: Enter username and password and click submit.
-Step 4: Observe the intercepted request in Burp:
+Step 1: Log in to the application as a valid user.
+Step 2: Navigate to the normal daily files listing URL:
 
-http
+perl
 Copy
 Edit
-POST /login HTTP/1.1  
-Host: example.com  
-Content-Type: application/x-www-form-urlencoded  
+https://<domain>/files/daily
+Step 3: Modify the URL to include encoded or malformed payloads such as:
 
-username=testuser&password=MySecretPassword123
-Step 5: Repeat on the password change page and observe similar clear text password values.
+perl
+Copy
+Edit
+https://<domain>/files/daily%20  
+https://<domain>/files/daily%20@version%20  
+Step 4: Observe that instead of daily files, the application returns the dropped-off files list.
+Step 5: Confirm that this listing includes files that should not appear under the daily files view.
 
 Reference Links:
-OWASP Transport Layer Protection Cheat Sheet
+OWASP Improper Input Validation
 
-OWASP Secure Password Storage
+RFC 3986 - Percent Encoding
 
+Path Traversal and Logic Bypass
