@@ -1,38 +1,52 @@
-Title: Sensitive API Information Exposed in Public Source Code
-📝 Description:
-It was observed that the application's pre-login page source code contains hardcoded sensitive API information, including the API HOST and KEY. Exposing such credentials in client-side code allows any user (including unauthenticated users) to view and potentially misuse these values.
+Insecure crossdomain.xml Configuration Exposes Application to Cross-Domain Access Risks
+Description:
+It was observed that the application hosts a publicly accessible crossdomain.xml file which permits access from multiple wildcard domains such as *.etrade.com, *.brightcove.com, and *.etrade.net. This file controls cross-domain access for Flash and other legacy clients. Allowing wildcard subdomains can potentially allow untrusted or malicious subdomains to access sensitive resources or APIs, especially if the subdomains are not tightly controlled.
 
-🎯 Impact:
-API Key Abuse: Attackers can use the exposed API key to make unauthorized API requests.
+Impact:
+Insecure cross-domain policy can lead to Cross-Site Request Forgery (CSRF) or data leakage if sensitive data or functions are exposed to Flash clients.
 
-Environment Exposure: The internal API host (corpservicehome.uat.etrade.com) reveals UAT infrastructure details.
+Subdomains not under strict control may be compromised and used to interact with the vulnerable application's APIs.
 
-Reputation & Financial Risks: Depending on the key's permissions, misuse may result in data leaks or service disruption.
+May increase the attack surface for legacy client-side attacks.
 
-🛡️ Mitigation:
-Never expose sensitive credentials like API keys in client-side code.
+CVSS (Estimated):
+Base Score: 4.3 (Medium)
+Vector: AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N
+(Impact depends on what internal APIs or data are exposed)
 
-Move API keys to secure server-side storage and proxy requests through the backend.
+Mitigation:
+Restrict access in crossdomain.xml to specific and trusted domains only.
 
-Rotate the exposed key immediately and monitor for any unusual usage.
+Avoid using wildcard domains (*) unless absolutely necessary and safe.
 
-Apply rate-limiting and authentication to API endpoints.
+If Flash is not in use, consider removing the crossdomain.xml file.
 
-🧪 PoC Steps:
-Step 1: Open browser DevTools on the login page.
-Step 2: Go to the "Sources" or "Network" tab and inspect JavaScript files.
-Step 3: Identify hardcoded config object:
+Ensure authentication and authorization is enforced server-side for all API/data access.
 
-javascript
+PoC Steps:
+Step 1: Open browser or proxy (e.g., Burp Suite)
+Step 2: Navigate to:
+
+pgsql
 Copy
 Edit
-api: {
-  HOST: "https://corpservicehome.uat.etrade.com:443",
-  KEY: "1c9651aa88c7e186314ff13192208637"
-}
-Step 4: Use tools like Postman/cURL to make unauthorized API requests using the exposed key.
+https://<your-domain>/crossdomain.xml
+Step 3: Observe the content:
 
-🔗 Reference Links:
-OWASP API Security Top 10 - API3:2019 - Excessive Data Exposure
+xml
+Copy
+Edit
+<cross-domain-policy>
+  <site-control permitted-cross-domain-policies="master-only"/>
+  <allow-access-from domain="*.etrade.com"/>
+  <allow-access-from domain="*.brightcove.com"/>
+  <allow-access-from domain="*.etrade.net"/>
+</cross-domain-policy>
+Step 4: Analyze potential untrusted subdomains under the listed wildcard domains.
+Step 5: Attempt cross-domain Flash request (if applicable) using one of those subdomains.
 
-Google - Exposing Secrets in Source Code
+Reference Links:
+OWASP - Crossdomain.xml Security
+
+Adobe Flash Platform - crossdomain.xml File Specification
+
