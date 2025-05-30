@@ -1,1 +1,14 @@
-Testing is currently paused due to a login issue with the application. Kindly look into this and resolve the issue as soon as possible so we can resume our activities.
+\af-master@020ae06e6b0\apps\custacc\src\main\java\etrade\components\custacc\positions\futures\OHAccountPosition
+\CRc_stock_plane\Code\af-master@020ae06e6b0\apps\eboss\src\main\resources\config\appconfig\eboss_nav.xml
+\af-master@020ae06e6b0\apps\eboss\src\main\resources\config\appconfig\externaltools.xml
+\af-master@020ae06e6b0\apps\eboss\src\main\resources\config\resource-bundles\eboss\nav\eboss.xml
+\af-master@020ae06e6b0\apps\entapps\src\main\java\etrade\components\entapps\balances\OHFutureBalance.java
+\af-master@020ae06e6b0\apps\genie\src\main\resources\config\appconfig\exttools.xml
+\af-master@020ae06e6b0\apps\global\src\main\resources\config\appconfig\global\ukonlineapplication.xml
+
+
+
+
+
+
+
