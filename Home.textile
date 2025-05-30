@@ -1,52 +1,45 @@
-Insecure crossdomain.xml Configuration Exposes Application to Cross-Domain Access Risks
+Title: Password Transmitted in Clear Text Over Encrypted Channel
 Description:
-It was observed that the application hosts a publicly accessible crossdomain.xml file which permits access from multiple wildcard domains such as *.etrade.com, *.brightcove.com, and *.etrade.net. This file controls cross-domain access for Flash and other legacy clients. Allowing wildcard subdomains can potentially allow untrusted or malicious subdomains to access sensitive resources or APIs, especially if the subdomains are not tightly controlled.
+It was observed that during the login and password change functionalities, the application transmits the user's password in clear text within the request body. Although the application is served over HTTPS, transmitting clear text passwords without additional encryption (e.g., hashing on the client side) can expose credentials if HTTPS is improperly implemented or if SSL/TLS is terminated early at a load balancer.
 
 Impact:
-Insecure cross-domain policy can lead to Cross-Site Request Forgery (CSRF) or data leakage if sensitive data or functions are exposed to Flash clients.
+Credentials are vulnerable to exposure if HTTPS is stripped (e.g., in a man-in-the-middle (MITM) attack on improperly configured systems).
 
-Subdomains not under strict control may be compromised and used to interact with the vulnerable application's APIs.
+If the request is captured in logs, debugging tools, or improperly secured endpoints, the password is directly exposed.
 
-May increase the attack surface for legacy client-side attacks.
+Increases risk if SSL certificates are misconfigured or a weak TLS version is in use.
 
 CVSS (Estimated):
-Base Score: 4.3 (Medium)
-Vector: AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N
-(Impact depends on what internal APIs or data are exposed)
+Base Score: 6.1 (Medium)
+Vector: AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
 
 Mitigation:
-Restrict access in crossdomain.xml to specific and trusted domains only.
+Ensure that HTTPS is enforced throughout the application and HSTS is enabled.
 
-Avoid using wildcard domains (*) unless absolutely necessary and safe.
+Avoid transmitting passwords in plain text format even within HTTPS — consider client-side hashing/encryption for highly sensitive environments.
 
-If Flash is not in use, consider removing the crossdomain.xml file.
+Perform a TLS configuration audit to confirm strong cipher usage and proper termination.
 
-Ensure authentication and authorization is enforced server-side for all API/data access.
+Sanitize and avoid logging request bodies that contain credentials.
 
 PoC Steps:
-Step 1: Open browser or proxy (e.g., Burp Suite)
-Step 2: Navigate to:
+Step 1: Open Burp Suite and intercept the login request.
+Step 2: Navigate to the login or password change page on the application.
+Step 3: Enter username and password and click submit.
+Step 4: Observe the intercepted request in Burp:
 
-pgsql
+http
 Copy
 Edit
-https://<your-domain>/crossdomain.xml
-Step 3: Observe the content:
+POST /login HTTP/1.1  
+Host: example.com  
+Content-Type: application/x-www-form-urlencoded  
 
-xml
-Copy
-Edit
-<cross-domain-policy>
-  <site-control permitted-cross-domain-policies="master-only"/>
-  <allow-access-from domain="*.etrade.com"/>
-  <allow-access-from domain="*.brightcove.com"/>
-  <allow-access-from domain="*.etrade.net"/>
-</cross-domain-policy>
-Step 4: Analyze potential untrusted subdomains under the listed wildcard domains.
-Step 5: Attempt cross-domain Flash request (if applicable) using one of those subdomains.
+username=testuser&password=MySecretPassword123
+Step 5: Repeat on the password change page and observe similar clear text password values.
 
 Reference Links:
-OWASP - Crossdomain.xml Security
+OWASP Transport Layer Protection Cheat Sheet
 
-Adobe Flash Platform - crossdomain.xml File Specification
+OWASP Secure Password Storage
 
