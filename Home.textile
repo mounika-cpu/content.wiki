@@ -49,3 +49,18 @@ OWASP Category: A02:2021 – Cryptographic Failures
 13. Unauthorized File Access
 It was observed that unauthorized users could access restricted documents by directly browsing or modifying URL paths, bypassing UI restrictions and exposing confidential files.
 OWASP Category: A01:2021 – Broken Access Control
+
+
+
+nsecure cross domain policy
+No Rate Limit
+Weak Input Validation
+Missing Security Headers
+Insecure Transport
+Use of PrintStackTrace()
+API key Exposed in Public Source Code
+CSV Injection
+Vulnerable and Outdated components 
+
+Password Transmitted in Clear Text Over
+Unauthorized File Access  
