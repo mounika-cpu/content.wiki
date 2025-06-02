@@ -1,51 +1,5 @@
-
-Title: Improper Input Validation in File Listing Endpoint Leads to Unauthorized File Access
-Description:
-It was observed that the application provides a "Drop-off Files" feature where users can view recently uploaded or dropped-off files. Additionally, a "Daily Files" view shows only files created on that day. While both features work correctly under normal use, injecting special characters such as %20, %20@version%20, or similar payloads into the URL for the "Daily Files" endpoint causes the system to return dropped-off files instead of just daily files.
-
-This behavior suggests improper input validation and route handling logic on the server side. The application is not properly sanitizing or interpreting URL-encoded characters, which leads to unintended access to broader file listings.
-
-Impact:
-Unauthorized access to files outside the intended scope (e.g., accessing "drop-off" files while viewing "daily files").
-
-May potentially expose sensitive or restricted documents to users who should not have access.
-
-Input manipulation in URL parameters can lead to route confusion or logic bypasses, increasing the attack surface.
-
-CVSS (Estimated):
-Base Score: 5.3 (Medium)
-Vector: AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N
-
-Mitigation:
-Implement strict input validation and sanitization on URL parameters.
-
-Enforce proper access control checks on the server side for every resource request.
-
-Apply routing sanitization to handle malformed or encoded input correctly.
-
-Avoid allowing URL manipulation to affect the behavior of resource listing APIs.
-
-PoC Steps:
-Step 1: Log in to the application as a valid user.
-Step 2: Navigate to the normal daily files listing URL:
-
-perl
-Copy
-Edit
-https://<domain>/files/daily
-Step 3: Modify the URL to include encoded or malformed payloads such as:
-
-perl
-Copy
-Edit
-https://<domain>/files/daily%20  
-https://<domain>/files/daily%20@version%20  
-Step 4: Observe that instead of daily files, the application returns the dropped-off files list.
-Step 5: Confirm that this listing includes files that should not appear under the daily files view.
-
-Reference Links:
-OWASP Improper Input Validation
-
-RFC 3986 - Percent Encoding
-
-Path Traversal and Logic Bypass
+Step 1: Identify a file in "Requested" state (no publish option in the UI).
+Step 2: Capture a valid publish request of an approved file.
+Step 3: Modify the corpLibId with the ID of the requested file.
+Step 4: Submit the modified request.
+Step 5: The requested file is published without authorization.
