@@ -1,94 +1,51 @@
-**1. Broken Access Control**
-In your application, low-privilege users were able to access restricted pages and approve high-privilege transactions by manipulating request parameters. Session validation was inconsistent across roles, enabling unauthorized access. Approver-specific views and actions were also accessible by unauthorized users.
-
-**2. Privilege Escalation**
-Operational users were able to escalate privileges by modifying request data (e.g., reference numbers, view settings) and performing actions meant for technology users. They could also delete and approve privileged items without proper authorization checks. UI-level restrictions were bypassed using direct requests and session swapping.
-
-**3. Insecure Cross-Domain Policy**
-The `crossdomain.xml` file allowed access from multiple wildcard subdomains like `*.etrade.com`, which could expose sensitive data to untrusted third parties. This relaxed policy can lead to client-side attacks or unauthorized data access via Flash or Java clients.
-
-**4. No Rate Limit**
-Multiple views and file uploads (300+) were possible via Burp Suite intruder, indicating the absence of any rate-limiting mechanism. Queue IDs and other identifiers could be created in bulk. This could be exploited for denial-of-service or resource exhaustion attacks.
-
-**5. Weak Input Validation**
-Special characters were accepted in most inputs except `<` and `>`, and JSON logs were saved without validation. Attackers could tamper with log data and possibly inject malicious payloads. There was no strict sanitization for user-supplied input.
-
-**6. Missing Security Headers**
-Application responses lacked key security headers like Content-Security-Policy, X-Frame-Options, and X-Content-Type-Options. This increases the risk of XSS, clickjacking, and MIME type confusion attacks. Observed while browsing multiple authenticated and unauthenticated pages.
-
-**7. Insecure Transport**
-Although the application uses HTTPS, login and password change requests were captured showing passwords in plain text in Burp. This indicates a flaw in input field protection or HTTPS implementation. Attackers on the same network could capture credentials if HTTPS is misconfigured.
-
-**8. Use of PrintStackTrace()**
-Error messages such as stack traces were visible in the browser upon exception, disclosing internal server paths and function calls. This was observed when accessing invalid URLs or manipulating parameters. Such detailed error logs can help attackers craft further payloads.
-
-**9. API Key Exposed in Public Source Code**
-Google API key was found in the HTML source code of the client application. This key could be reused by an attacker if unrestricted, leading to quota exhaustion or unauthorized API access. No key rotation or IP restriction was observed.
-
-**10. CSV Injection**
-CSV downloads were possible with user-controlled input fields, and no sanitization of values like =cmd|‘ /C calc’ was observed. An attacker can exploit this by injecting formulas that execute when opened in Excel. A security risk for users handling exported data.
-
-**11. Vulnerable and Outdated Components**
-The application was scanned using testssl and found vulnerable to Lucky13, indicating the use of outdated TLS libraries. Continued use of such components can lead to exploitation of known cryptographic flaws. No patching or deprecation strategy observed.
-
-**12. Password Transmitted in Clear Text Over HTTPS**
-Despite HTTPS, the login and password change APIs transmitted passwords in clear text payloads. This may be a result of insecure JavaScript handling or lack of additional field-level encryption. Increases the risk of interception and credential theft.
-
-**13. Unauthorized File Access**
-Unprivileged users were able to access restricted documents by guessing or reusing document URLs. Although UI restrictions hid such features, direct access to resources was possible. No authorization enforcement at the backend was applied.
-
-
-
-Broken Access Control
-It was observed that low-privileged users could access or perform actions intended for high-privileged roles by manipulating request parameters.
+1. Broken Access Control
+It was observed that low-privilege users were able to access restricted pages and approve high-privilege transactions by manipulating request parameters. Session validation was inconsistent across roles, allowing unauthorized access to approver-specific views and actions.
 OWASP Category: A01:2021 – Broken Access Control
 
-Privilege Escalation
-It was observed that users with lower roles could escalate privileges by altering identifiers in requests, gaining access to restricted actions or data.
+2. Privilege Escalation
+It was observed that operational users could escalate their privileges by altering request data (e.g., reference IDs) and performing actions reserved for higher-privileged roles. UI-level restrictions were bypassed through direct API calls and session reuse.
 OWASP Category: A01:2021 – Broken Access Control
 
-Insecure Cross-Domain Policy
-It was observed that the crossdomain.xml file allowed access from multiple domains, increasing the risk of data exposure across untrusted sources.
+3. Insecure Cross-Domain Policy
+It was observed that the crossdomain.xml file permitted access from wildcard domains like *.etrade.com, which could lead to cross-domain data exposure or client-side attacks via Flash/Java integrations.
 OWASP Category: A05:2021 – Security Misconfiguration
 
-No Rate Limit
-It was observed that critical APIs lacked rate limiting, allowing abuse through automation tools like Burp Intruder to perform bulk actions.
+4. No Rate Limit
+It was observed that the application did not enforce any rate-limiting, allowing over 300 files to be uploaded in bulk using automation tools like Burp Suite Intruder. This opens doors for abuse, such as denial-of-service attacks or storage exhaustion.
 OWASP Category: A04:2021 – Identification and Authentication Failures
 
-Weak Input Validation
-It was observed that the application accepted inputs with improper or missing validation, including log injection and unwanted special characters.
+5. Weak Input Validation
+It was observed that the application accepted most special characters except < and >, and user-supplied data was logged without validation. This could allow log injection and downstream attacks due to improper sanitization.
 OWASP Category: A03:2021 – Injection
 
-Missing Security Headers
-It was observed that essential security headers like X-Content-Type-Options, X-Frame-Options, or Content-Security-Policy were not configured.
-OWASP Category: A06:2021 – Vulnerable and Outdated Components / Security Misconfiguration
-
-Insecure Transport
-It was observed that sensitive data such as passwords were transmitted in clear text over HTTPS, indicating a failure in end-to-end encryption or internal handling.
-OWASP Category: A02:2021 – Cryptographic Failures
-
-Use of PrintStackTrace()
-It was observed that application errors exposed internal Java stack traces, revealing implementation details useful to attackers.
+6. Missing Security Headers
+It was observed that key HTTP security headers (e.g., Content-Security-Policy, X-Frame-Options, X-Content-Type-Options) were missing across multiple endpoints, increasing the risk of XSS, clickjacking, and MIME-type attacks.
 OWASP Category: A05:2021 – Security Misconfiguration
 
-API Key Exposed in Public Source Code
-It was observed that Google API keys were visible in source code, posing a risk of unauthorized use and quota exhaustion.
+7. Insecure Transport
+It was observed that even over HTTPS, login and password change requests included credentials in plain text payloads, potentially due to weak frontend encryption or insecure form handling. This undermines secure transport expectations.
 OWASP Category: A02:2021 – Cryptographic Failures
 
-CSV Injection
-It was observed that exported CSV files included user-controlled inputs without sanitization, which can lead to formula injection when opened in Excel.
+8. Use of PrintStackTrace()
+It was observed that error responses exposed detailed Java stack traces, including internal server paths and function calls. This can aid attackers in crafting targeted payloads or identifying backend technologies.
+OWASP Category: A05:2021 – Security Misconfiguration
+
+9. API Key Exposed in Public Source Code
+It was observed that a Google API key was hardcoded into the client-side HTML source. If unrestricted, this can be abused by attackers for quota exhaustion or unauthorized use.
+OWASP Category: A02:2021 – Cryptographic Failures
+
+10. CSV Injection
+It was observed that CSV downloads contained user-supplied data without sanitization, allowing injection of malicious formulas like =cmd|'/C calc'. Opening such files in Excel could trigger code execution.
 OWASP Category: A03:2021 – Injection
 
-Vulnerable and Outdated Components
-It was observed that the server used outdated SSL configurations (e.g., Lucky13, BEAST), indicating unpatched components.
+11. Vulnerable and Outdated Components
+It was observed that the server was using outdated TLS configurations (e.g., vulnerable to Lucky13), suggesting unpatched components and potential exposure to known cryptographic vulnerabilities.
 OWASP Category: A06:2021 – Vulnerable and Outdated Components
 
-Password Transmitted in Clear Text
-It was observed that passwords were captured in plaintext during transmission, even though HTTPS was used, possibly due to internal handling issues.
+12. Password Transmitted in Clear Text Over HTTPS
+It was observed that login and password change APIs exposed credentials in clear-text body content, despite HTTPS being used. This increases the risk of interception due to weak frontend practices.
 OWASP Category: A02:2021 – Cryptographic Failures
 
-Unauthorized File Access
-It was observed that users could upload and access files (e.g., .exe, .pdf) by manipulating extensions or IDs, bypassing upload restrictions.
+13. Unauthorized File Access
+It was observed that unauthorized users could access restricted documents by directly browsing or modifying URL paths, bypassing UI restrictions and exposing confidential files.
 OWASP Category: A01:2021 – Broken Access Control
-
-
