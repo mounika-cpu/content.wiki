@@ -1,5 +1,5 @@
-As advised, we need to raise a ticket to access the mobile applications. We received the Confluence link you shared with the steps, but we're currently facing issues accessing the Confluence page.
+Hi Team,
 
-To resolve this, we’ve submitted an EPR request to gain access. Once we receive access, we will proceed with raising the ticket.
+We are now able to log in to Jira; however, the current Jira setup appears to be intended for use case creation.
 
-In the meantime, if possible, could you please share the ticket-raising steps in a Word document? This would help us expedite the process.
+Could you please confirm if it’s possible to directly share the .apk and .ipa bundles for testing? Alternatively, kindly schedule a call to walk us through the process of accessing these bundles.
