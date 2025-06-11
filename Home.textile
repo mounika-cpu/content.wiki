@@ -1,5 +1,1 @@
-Hi Team,
-
-We are now able to log in to Jira; however, the current Jira setup appears to be intended for use case creation.
-
-Could you please confirm if it’s possible to directly share the .apk and .ipa bundles for testing? Alternatively, kindly schedule a call to walk us through the process of accessing these bundles.
+As discussed, could you please share another set of credentials configured with the following mobile number: +91 8919392327?
