@@ -1,1 +1,1 @@
-esting is currently paused due to issues with the application. Even after connecting to the Zscaler VPN, we are unable to access all functionalities.
+When attempting to change the environment in the iOS application, it is prompting for credentials. Could you please share the required credentials with us to proceed?
