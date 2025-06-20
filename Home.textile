@@ -1,1 +1,3 @@
-When attempting to change the environment in the iOS application, it is prompting for credentials. Could you please share the required credentials with us to proceed?
+Please find below the error messages observed both without and after connecting to Zscaler. We have attached two screenshots for your reference.
+
+Kindly review them and let us know the resolution at the earliest so we can proceed with testing.
