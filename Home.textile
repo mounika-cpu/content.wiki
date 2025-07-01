@@ -137,3 +137,23 @@ arduino
 Copy
 Edit
 Access-Control-Allow-Origin: https://attacker.com
+
+
+🔐 Vulnerability Name: Hardcoded MFA Token / Security Key Exposure
+📝 Description:
+It was observed that the MFA security key (123456) is hardcoded in the source code under the <Value> tag. This value is visible in plaintext in the response or HTML/XML content, making it easily retrievable by an attacker with access to the application or browser.
+
+💥 Impact:
+Bypasses MFA (Multi-Factor Authentication) if the static key is reused or accepted for verification.
+
+Enables attackers to gain unauthorized access to accounts or sensitive flows without needing dynamic verification.
+
+Puts the entire authentication system at risk if the static key is reused across users or sessions.
+
+🛡️ Recommendation:
+Never hardcode MFA tokens or static secrets in the frontend or deliver them in client-visible code.
+
+Implement time-based OTPs (TOTP) or server-generated dynamic tokens that are validated server-side.
+
+Ensure all security keys or tokens are generated and validated securely on the backend and not exposed in responses.
+
