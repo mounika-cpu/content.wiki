@@ -1,3 +1,100 @@
-Please find below the error messages observed both without and after connecting to Zscaler. We have attached two screenshots for your reference.
+🔐 Vulnerability Name: 2FA Bypass via Response Manipulation in External Funding Account Flow
+📝 Description:
+It was observed that the application fails to securely enforce two-factor authentication (2FA) during the Add External Funding Account flow. After a user logs in and is prompted to verify their identity using OTP, DSID code, or a security question, the application accepts the response status from the client without proper server-side validation.
 
-Kindly review them and let us know the resolution at the earliest so we can proceed with testing.
+By intercepting the response using a proxy tool such as Burp Suite, a malicious user can enter an invalid OTP or answer, capture the resulting failure response, and manually modify it to mimic a success response. This manipulated response allows the user to bypass the 2FA step and proceed to the next stage of account verification, effectively skipping the security check.
+
+💥 Impact:
+Attackers with stolen credentials can bypass additional identity verification, gaining unauthorized access to sensitive funding features.
+
+This could lead to fraudulent linking of external accounts, manipulation of financial data, or unauthorized transactions.
+
+The vulnerability significantly weakens the purpose of implementing 2FA, making user accounts vulnerable to compromise.
+
+🛡️ Recommendations:
+Enforce strict server-side validation of OTPs, DSID codes, and security question responses.
+
+Ensure that client-side response manipulation has no effect on authentication state or flow progression.
+
+Implement tamper-proof response tokens or digital signatures for client-server response validation.
+
+Log and alert on failed 2FA attempts, especially those followed by suspicious continuation in workflows.
+
+🧪 Proof of Concept (PoC) Steps:
+Step 1: Login to the application and navigate to Add External Funding Account.
+Step 2: You are prompted to enter a valid OTP / DSID code / Security Question.
+Step 3: Enter invalid details and intercept the server response using Burp Suite.
+Step 4: In the response, change the status from "verificationStatus": "FAILED" to "verificationStatus": "SUCCESS" or similar.
+Step 5: Forward the modified response.
+Step 6: The application accepts the tampered response and allows the user to proceed to Verify Account step, skipping 2FA validation.
+
+
+
+
+Vulnerability Name: Client-Side Enforcement of Security / Broken Access Control
+Description:
+It was observed that the application's "Add External Funding Account" feature, specifically after the 2FA verification process, relies on client-side data to control access to sensitive functionalities. When viewing the "External Funding Accounts" page, the "Tasks" column initially appears empty. However, by intercepting and modifying the server's response (changing a boolean value from false to true in the response body using a tool like Burp Suite), an attacker can force the display of a "Complete Verification" option under the "Tasks" tab. Clicking this option then allows the attacker to add a phone number without proper server-side validation or authorization checks, effectively bypassing intended security controls for account verification.
+
+Impact:
+This vulnerability allows an attacker to bypass critical server-side authorization checks by manipulating client-side data. This could lead to:
+
+Unauthorized Account Manipulation: An attacker could potentially link or verify accounts without proper authorization, leading to fraudulent transactions or account takeovers.
+
+Data Compromise: The ability to add or modify sensitive information (like a phone number for verification) without proper checks could lead to an attacker gaining control over the account's communication channels for further attacks (e.g., receiving OTPs).
+
+Recommendations:
+Implement Server-Side Validation and Authorization: All critical actions, especially those related to account linking, verification, and modification of sensitive user data (like phone numbers), must be strictly controlled and validated on the server-side. Never trust data sent from the client.
+
+Do Not Rely on Client-Side UI Logic for Security: The presence or absence of UI elements (like the "Complete Verification" button) should be a result of server-side authorization, not the basis for it. The server should always determine if an action is permitted, regardless of what the client displays.
+
+Secure API Endpoints: Ensure that the API endpoint responsible for "Complete Verification" or adding a phone number performs robust authentication and authorization checks for the current user's session and the specific action being requested.
+
+Proof of Concept (PoC) Steps:
+Log in to the application with a valid user account that has initiated the "Add External Funding Account" process but has not yet completed the full verification.
+
+Navigate to the "External Funding Accounts" page. Observe that the "Tasks" column for the pending account is empty.
+
+Set up an HTTP Proxy: Configure a web proxy tool (e.g., Burp Suite, OWASP ZAP) to intercept HTTP/HTTPS traffic from your browser.
+
+Refresh the "External Funding Accounts" page or trigger the request that populates the account details on this page.
+
+Intercept the server's response: In your proxy tool, identify the HTTP response that contains the data for the "External Funding Accounts" page. Look for a JSON or similar data structure that describes the accounts and their status.
+
+Locate the relevant boolean value: Within the intercepted response body, identify a boolean field (e.g., isVerificationComplete, showCompleteVerificationOption, verificationStatus) that is currently set to false and is likely controlling the visibility of the "Complete Verification" option.
+
+Modify the response: Change the value of this boolean field from false to true.
+
+Forward the modified response: Allow the modified response to proceed to your browser.
+
+Observe the UI change: On the "External Funding Accounts" page in your browser, the "Complete Verification" option should now appear under the "Tasks" tab for the pending account.
+
+Click "Complete Verification": Click this newly appeared option.
+
+Attempt to add a phone number: Proceed through the flow that allows you to add a phone number. If successful, this confirms the bypass of server-side validation.
+
+🔐 Vulnerability Name: Incomplete VPN Enforcement for Application Access
+📝 Description:
+It was observed that the application is intended to be accessed only through the Zscaler VPN for security purposes. However, it was found that users are able to log in to the application without VPN access. Although post-login internal functionalities may not be fully accessible without VPN, the initial login endpoint is still reachable over the public network.
+
+This partial restriction allows external users to reach the authentication surface of the application, potentially exposing it to brute-force attacks, credential stuffing, and session enumeration attempts.
+
+💥 Impact:
+Attackers outside the trusted network perimeter can attempt to log in or enumerate valid users.
+
+Even though internal features are blocked, exposing login endpoints increases the attack surface and threat likelihood.
+
+May violate the intended network access policy designed for sensitive applications.
+
+🛡️ Recommendations:
+Enforce network-level restrictions to block all access to the application unless requests originate through the Zscaler VPN or specific trusted IP ranges.
+
+Place the entire application, including authentication endpoints, behind a VPN-aware proxy or firewall.
+
+Log and alert all login attempts made from non-VPN networks for monitoring and incident response.
+
+🧪 Proof of Concept (PoC) Steps:
+Step 1: Disconnect the device from Zscaler VPN.
+Step 2: Open the application login page (e.g., https://portal.example.com).
+Step 3: Enter valid credentials and observe successful login.
+Step 4: Post-login, attempt to navigate to internal sections (e.g., Dashboard, Reports) → observe access denied or partial failure due to missing VPN.
+Step 5: Repeat Step 3 to demonstrate that login is still accessible over public internet.
