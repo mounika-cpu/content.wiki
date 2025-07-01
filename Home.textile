@@ -98,3 +98,42 @@ Step 2: Open the application login page (e.g., https://portal.example.com).
 Step 3: Enter valid credentials and observe successful login.
 Step 4: Post-login, attempt to navigate to internal sections (e.g., Dashboard, Reports) → observe access denied or partial failure due to missing VPN.
 Step 5: Repeat Step 3 to demonstrate that login is still accessible over public internet.
+
+
+🔐 Vulnerability Name: CORS Misconfiguration Leading to Unauthorized Data Access
+📝 Description:
+It was observed that the application is configured to allow Cross-Origin Resource Sharing (CORS) with insecure policies. Specifically, when the Origin header is set to a malicious or untrusted domain (e.g., attacker.com), the server reflects this domain in the Access-Control-Allow-Origin response header. This behavior allows unauthorized third-party domains to interact with authenticated API responses via the browser.
+
+If the application responds with sensitive data (e.g., user profile, financial data, session tokens), and a user is logged in, an attacker-controlled website can steal that data silently using JavaScript, violating the Same-Origin Policy.
+
+💥 Impact:
+Sensitive data theft by malicious websites exploiting users' authenticated sessions.
+
+Cross-origin attacks such as credential exfiltration, CSRF chaining, or data leakage.
+
+May lead to full account compromise if combined with other issues like token leakage.
+
+🛡️ Recommendations:
+Do not dynamically reflect the Origin header in Access-Control-Allow-Origin.
+
+Use a whitelist-based CORS policy, explicitly specifying trusted domains only.
+
+Set Access-Control-Allow-Credentials: true only when absolutely required, and only with strict origins.
+
+For internal APIs, disable CORS entirely if cross-origin access is not needed.
+
+🧪 Proof of Concept (PoC) Steps:
+Step 1: Log in to the application in Chrome (stay authenticated).
+Step 2: Open Burp Suite and intercept a GET request to a sensitive API (e.g., /api/user/profile).
+Step 3: Add the following header manually:
+
+arduino
+Copy
+Edit
+Origin: https://attacker.com
+Step 4: Forward the request and observe the response contains:
+
+arduino
+Copy
+Edit
+Access-Control-Allow-Origin: https://attacker.com
