@@ -59,4 +59,9 @@ Step 5: Observe that HTTPS traffic is decrypted and visible in Burp, confirming 
 
 
 
+![shared image](https://github.com/user-attachments/assets/54d995e5-460e-42be-8e29-b25a2e12f5e3)
+![shared image (1)](https://github.com/user-attachments/assets/8f8f2b42-d778-4e70-b31e-6587d012ef9b)
+
+
+
 
