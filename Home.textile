@@ -50,7 +50,13 @@ Regularly update pins when certificates are rotated, and consider implementing a
 🧪 Proof of Concept (PoC) Steps:
 Step 1: Install Burp Suite on your machine and set up an intercepting proxy.
 Step 2: Configure the mobile device to use Burp’s proxy IP and port.
+![shared image (1)](https://github.com/user-attachments/assets/bada9d68-d6bb-434c-a54f-7d0267672aad)
+
 Step 3: Install Burp's CA certificate on the mobile device (or use Frida if not allowed).
 Step 4: Open the app and perform sensitive operations (e.g., login, transaction).
 Step 5: Observe that HTTPS traffic is decrypted and visible in Burp, confirming SSL pinning is not implemented.
+
+
+
+
 
