@@ -1,67 +1,13 @@
- Vulnerability Name: Sensitive Keywords Exposure in Decompiled Source
-📝 Description:
-It was observed that the decompiled source of the APK (E_TRADE UAT) contains hardcoded strings related to login errors and password handling such as login_error_password_reset, login_missing_password, and login_view_forgot_password. These identifiers may not contain actual credentials, but they reveal sensitive implementation logic related to authentication flow.
-
-💥 Impact:
-Revealing internal implementation names aids attackers in reverse engineering the login mechanism and crafting tailored attacks.
-
-Can assist in bypassing authentication checks or automating brute-force/password reset attempts by targeting specific parameters or logic flaws.
-
-🛡️ Recommendation:
-Avoid storing any sensitive constants, credentials, or security logic in the client-side APK.
-
-Obfuscate the source code and string constants using tools like ProGuard or R8.
-
-Minimize exposure of sensitive strings and ensure authentication logic is strictly server-side.
-
-Would you like this included in a formatted report (with CVSS score or PoC)?
-
-
-
-
-
-
-
-You said:
-write a data for ssl pining mot implemented
-
-
-ChatGPT said:
-Here’s the full write-up for the vulnerability “SSL Pinning Not Implemented”, including title, description, impact, recommendation, and PoC steps:
-
-🔐 Vulnerability Name: SSL Pinning Not Implemented
-📝 Description:
-It was observed that the mobile application does not implement SSL/TLS certificate pinning. During testing, it was possible to intercept and manipulate the HTTPS traffic between the application and the server using tools like Burp Suite by installing a custom root certificate. This indicates that the application trusts all system-installed root CAs without verifying the server's public key or certificate hash.
-
-💥 Impact:
-Without SSL pinning, attackers with control over the device or network (e.g., public Wi-Fi) can perform Man-in-the-Middle (MitM) attacks.
-
-Sensitive data like login credentials, session tokens, or financial transactions can be intercepted or altered.
-
-Trusting arbitrary certificates undermines the entire HTTPS protection model.
-
-🛡️ Recommendations:
-Implement SSL Pinning to validate the server's certificate or public key within the application.
-
-Use certificate pinning libraries such as TrustKit, okhttp CertificatePinner, or native Android/Apple APIs.
-
-Regularly update pins when certificates are rotated, and consider implementing a pinning policy with backup keys to prevent service disruption.
-
-🧪 Proof of Concept (PoC) Steps:
-Step 1: Install Burp Suite on your machine and set up an intercepting proxy.
-Step 2: Configure the mobile device to use Burp’s proxy IP and port.
-![shared image (1)](https://github.com/user-attachments/assets/bada9d68-d6bb-434c-a54f-7d0267672aad)
-
-Step 3: Install Burp's CA certificate on the mobile device (or use Frida if not allowed).
-Step 4: Open the app and perform sensitive operations (e.g., login, transaction).
-Step 5: Observe that HTTPS traffic is decrypted and visible in Burp, confirming SSL pinning is not implemented.
-
-
-
-
-![shared image](https://github.com/user-attachments/assets/54d995e5-460e-42be-8e29-b25a2e12f5e3)
-![shared image (1)](https://github.com/user-attachments/assets/8f8f2b42-d778-4e70-b31e-6587d012ef9b)
-
-
-
-
+| Your Finding                              | OWASP Category                         |
+| ----------------------------------------- | -------------------------------------- |
+| 4.3.1 Incomplete VPN Enforcement          | **M3: Insecure Communication**         |
+| 4.3.2 Insecure Cross-Domain Policy        | **M5: Insufficient Cryptography** / M3 |
+| 4.3.3 Insecure Transport                  | **M3: Insecure Communication**         |
+| 4.3.4 Use of PrintStackTrace()            | **M7: Client Code Quality**            |
+| 4.3.5 Vulnerable and Outdated Components  | **A06 (Web)** / **M10 or M1 (Mobile)** |
+| 4.3.6 CORS Misconfiguration               | **A05: Security Misconfiguration**     |
+| 4.3.7 No Integrity Verification           | **A08 (Web)** / **M8 (Mobile)**        |
+| 4.4.1 Hardcoded MFA Token / Key Exposure  | **M2: Insecure Data Storage** / M4     |
+| 4.4.2 Missing Root Detection              | **M1: Improper Platform Usage**        |
+| 4.4.3 Sensitive Data in Decompiled Source | **M2: Insecure Data Storage**          |
+| 4.4.4 SSL Pinning Not Implemented         | **M3: Insecure Communication**         |
