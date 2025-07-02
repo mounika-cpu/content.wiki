@@ -1,40 +1,5 @@
-| Your Finding                              | OWASP Category                         |
-| ----------------------------------------- | -------------------------------------- |
-| 4.3.1 Incomplete VPN Enforcement          | **M3: Insecure Communication**         |
-| 4.3.2 Insecure Cross-Domain Policy        | **M5: Insufficient Cryptography** / M3 |
-| 4.3.3 Insecure Transport                  | **M3: Insecure Communication**         |
-| 4.3.4 Use of PrintStackTrace()            | **M7: Client Code Quality**            |
-| 4.3.5 Vulnerable and Outdated Components  | **A06 (Web)** / **M10 or M1 (Mobile)** |
-| 4.3.6 CORS Misconfiguration               | **A05: Security Misconfiguration**     |
-| 4.3.7 No Integrity Verification           | **A08 (Web)** / **M8 (Mobile)**        |
-| 4.4.1 Hardcoded MFA Token / Key Exposure  | **M2: Insecure Data Storage** / M4     |
-| 4.4.2 Missing Root Detection              | **M1: Improper Platform Usage**        |
-| 4.4.3 Sensitive Data in Decompiled Source | **M2: Insecure Data Storage**          |
-| 4.4.4 SSL Pinning Not Implemented         | **M3: Insecure Communication**         |
+Web Application:
+Only the functionalities mentioned in Section 1.1 are in scope. All other functionalities, including session management and unrelated modules, are considered out of scope. Specifically, only Yoodle services and Add Instant Account Verification features are included in the assessment scope.
 
-
-Enforce strict server-side validation for multi-factor authentication responses.
-
-Implement robust server-side role-based access control mechanisms.
-
-Enforce VPN access restrictions at the network or gateway level.
-
-Restrict crossdomain.xml to only trusted and required domains.
-
-Ensure all communication uses HTTPS with strong TLS configurations.
-
-Replace printStackTrace() with secure and generic error logging.
-
-Regularly update and patch all third-party libraries and components.
-
-Configure CORS to allow only specific trusted origins and HTTP methods.
-
-Implement runtime integrity and checksum verification mechanisms.
-
-Avoid hardcoding security keys and retrieve them securely from the server.
-
-Implement root/jailbreak detection to prevent use on compromised devices.
-
-Obfuscate code and remove sensitive data from client-side artifacts.
-
-Implement SSL pinning using certificate or public key pinning techniques.
+Mobile Applications (Android & iOS):
+Static analysis was not performed as part of this assessment. Only Yoodle service functionalities were tested in both Android and iOS platforms. All other mobile features are out of scope.
