@@ -1,73 +1,56 @@
-Application Does not implement Integrity Checks
+ Vulnerability Name: Sensitive Keywords Exposure in Decompiled Source
+📝 Description:
+It was observed that the decompiled source of the APK (E_TRADE UAT) contains hardcoded strings related to login errors and password handling such as login_error_password_reset, login_missing_password, and login_view_forgot_password. These identifiers may not contain actual credentials, but they reveal sensitive implementation logic related to authentication flow.
 
-CVSS:3.1∕AV:P∕AC:L∕PR:N∕UI:R∕S:U∕C:H∕I:H∕A:H
+💥 Impact:
+Revealing internal implementation names aids attackers in reverse engineering the login mechanism and crafting tailored attacks.
 
-Description
- It was observed that the application does not implement integrity checks. This makes it possible for an
- adversary to change the code of the application and repack the binary for usage.
- Risk
- An adversary can bypass the security logic like Root detection or SSL pinning. It will also be possibly make
- changes in the local logic of the application.
- Recommendation
- It is recommended to implement integrity checks in the application which the device should check every
- time application loaded.
- Proof
- Step 1: Calculate the Hash of the Original APK.
+Can assist in bypassing authentication checks or automating brute-force/password reset attempts by targeting specific parameters or logic flaws.
 
- Figure 3.1: Calculate the hash of the original APK file
- Step 2: Decompile the APK using APKTool GUI
- Figure3.2:DecompilethefileuseAPKtool
- Step3:MakechangesintheAndroidManifest.xmlfilei.e.changeallowBackupfromfalsetotrue
-Figure 3.3: Make changes in the AndroidManifest
- Step 4: Recompile the file using APK tool
- Figure3.4:RecompilethefileusingAPKtool
- Step5.Calculatethehashofthenewfile,observethatitisdifferentfromtheonecalculated in step 1
-Figure3.5:Calculatethehashofthenewfile,observethatitisdifferentfromtheonecalculatedin
- 
-Step 6. New file is working on the device
-Figure 3.6: New file is working on the device
- References
- https:∕∕developer.android.com∕training∕safetynet∕verify-apps
- 
+🛡️ Recommendation:
+Avoid storing any sensitive constants, credentials, or security logic in the client-side APK.
+
+Obfuscate the source code and string constants using tools like ProGuard or R8.
+
+Minimize exposure of sensitive strings and ensure authentication logic is strictly server-side.
+
+Would you like this included in a formatted report (with CVSS score or PoC)?
 
 
 
 
-Missing Root Detection
- 5.1
- MEDIUM CVSS:3.1∕AV:L∕AC:L∕PR:N∕UI:N∕S:U∕C:L∕I:L∕A:N
 
- Description
- Applications that fail to implement root detection mechanisms allow execution on rooted devices without
- restriction. A rooted device has elevated privileges, enabling attackers to bypass security controls, access
- private app data, alter app behavior, or inject malicious code using tools like Frida, Magisk, or Xposed. The
- absence of root detection significantly expands the attack surface, especially for financial, healthcare, or
- enterprise apps.
- Risk
- Attackers can use rooted environments to bypass security controls, perform runtime instrumentation (e.g.,
- via Frida or Xposed), reverse engineer the application, extract sensitive data, or manipulate app behavior.
 
- Recommendation
- Implement root detection techniques using multiple checks:
- • Detect commonrootbinaries (e.g., su, magisk, busybox)
- • Checkforknownrooting apps (e.g., Magisk Manager)
- • Detect writable system directories
- • UseSafetyNet or Play Integrity API (for Play Store-distributed apps)
- • Performruntime checks in native code (JNI∕NDK) to increase resistance
- Obfuscate detection logic to make bypassing harder
- Use root detection libraries such as:
- • RootBeer (Java-based)
- • SafetyNet ∕ Play Integrity API
- • Customnative root checks
 
- Proof
- Step 1: The app doesn't implement root detection as shown in the below screenshot:
+You said:
+write a data for ssl pining mot implemented
 
- Figure3.15:Missingrootdetection
- Step2:Thebelowscreenshotshowsthatdevicesisrooted.
- Figure3.16:Deviceisrooted
 
- References
- https:∕∕owasp.org∕www-community∕controls∕Root_Detection
+ChatGPT said:
+Here’s the full write-up for the vulnerability “SSL Pinning Not Implemented”, including title, description, impact, recommendation, and PoC steps:
 
+🔐 Vulnerability Name: SSL Pinning Not Implemented
+📝 Description:
+It was observed that the mobile application does not implement SSL/TLS certificate pinning. During testing, it was possible to intercept and manipulate the HTTPS traffic between the application and the server using tools like Burp Suite by installing a custom root certificate. This indicates that the application trusts all system-installed root CAs without verifying the server's public key or certificate hash.
+
+💥 Impact:
+Without SSL pinning, attackers with control over the device or network (e.g., public Wi-Fi) can perform Man-in-the-Middle (MitM) attacks.
+
+Sensitive data like login credentials, session tokens, or financial transactions can be intercepted or altered.
+
+Trusting arbitrary certificates undermines the entire HTTPS protection model.
+
+🛡️ Recommendations:
+Implement SSL Pinning to validate the server's certificate or public key within the application.
+
+Use certificate pinning libraries such as TrustKit, okhttp CertificatePinner, or native Android/Apple APIs.
+
+Regularly update pins when certificates are rotated, and consider implementing a pinning policy with backup keys to prevent service disruption.
+
+🧪 Proof of Concept (PoC) Steps:
+Step 1: Install Burp Suite on your machine and set up an intercepting proxy.
+Step 2: Configure the mobile device to use Burp’s proxy IP and port.
+Step 3: Install Burp's CA certificate on the mobile device (or use Frida if not allowed).
+Step 4: Open the app and perform sensitive operations (e.g., login, transaction).
+Step 5: Observe that HTTPS traffic is decrypted and visible in Burp, confirming SSL pinning is not implemented.
 
