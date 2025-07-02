@@ -11,3 +11,30 @@
 | 4.4.2 Missing Root Detection              | **M1: Improper Platform Usage**        |
 | 4.4.3 Sensitive Data in Decompiled Source | **M2: Insecure Data Storage**          |
 | 4.4.4 SSL Pinning Not Implemented         | **M3: Insecure Communication**         |
+
+
+Enforce strict server-side validation for multi-factor authentication responses.
+
+Implement robust server-side role-based access control mechanisms.
+
+Enforce VPN access restrictions at the network or gateway level.
+
+Restrict crossdomain.xml to only trusted and required domains.
+
+Ensure all communication uses HTTPS with strong TLS configurations.
+
+Replace printStackTrace() with secure and generic error logging.
+
+Regularly update and patch all third-party libraries and components.
+
+Configure CORS to allow only specific trusted origins and HTTP methods.
+
+Implement runtime integrity and checksum verification mechanisms.
+
+Avoid hardcoding security keys and retrieve them securely from the server.
+
+Implement root/jailbreak detection to prevent use on compromised devices.
+
+Obfuscate code and remove sensitive data from client-side artifacts.
+
+Implement SSL pinning using certificate or public key pinning techniques.
