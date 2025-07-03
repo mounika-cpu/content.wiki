@@ -1,5 +1,20 @@
-Web Application:
-Only the functionalities mentioned in Section 1.1 are in scope. All other functionalities, including session management and unrelated modules, are considered out of scope. Specifically, only Yoodle services and Add Instant Account Verification features are included in the assessment scope.
+Description:
+It was observed that the application is using an outdated version of the jQuery library (1.7.2). This version is known to contain several security vulnerabilities such as Cross-Site Scripting (XSS), Prototype Pollution, and Denial-of-Service risks. These issues arise from insufficient input validation and insecure functions available in earlier versions of jQuery.
 
-Mobile Applications (Android & iOS):
-Static analysis was not performed as part of this assessment. Only Yoodle service functionalities were tested in both Android and iOS platforms. All other mobile features are out of scope.
+Impact:
+An attacker may exploit vulnerabilities present in jQuery 1.7.2 to:
+
+Inject malicious scripts leading to XSS attacks.
+
+Manipulate JavaScript objects via prototype pollution.
+
+Bypass input sanitization to target client-side behavior and users.
+
+This could compromise sensitive user data, session integrity, or the overall behavior of the application.
+
+Mitigation:
+Upgrade to the latest stable version of jQuery (preferably ≥ 3.6.0).
+
+Validate and sanitize all user inputs on both server and client sides.
+
+Avoid using deprecated or insecure jQuery functions (html(), append() with untrusted data, etc.).
