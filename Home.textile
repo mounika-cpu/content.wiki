@@ -1,20 +1,8 @@
-Description:
-It was observed that the application is using an outdated version of the jQuery library (1.7.2). This version is known to contain several security vulnerabilities such as Cross-Site Scripting (XSS), Prototype Pollution, and Denial-of-Service risks. These issues arise from insufficient input validation and insecure functions available in earlier versions of jQuery.
+Hi Team,
 
-Impact:
-An attacker may exploit vulnerabilities present in jQuery 1.7.2 to:
+During the retest, we verified the three previously unauthenticated API endpoints, and all of them are now inaccessible without a valid session.
 
-Inject malicious scripts leading to XSS attacks.
+We will mark this observation as closed and share the updated report by Monday.
 
-Manipulate JavaScript objects via prototype pollution.
-
-Bypass input sanitization to target client-side behavior and users.
-
-This could compromise sensitive user data, session integrity, or the overall behavior of the application.
-
-Mitigation:
-Upgrade to the latest stable version of jQuery (preferably ≥ 3.6.0).
-
-Validate and sanitize all user inputs on both server and client sides.
-
-Avoid using deprecated or insecure jQuery functions (html(), append() with untrusted data, etc.).
+Best regards,
+Ravi Makkena
