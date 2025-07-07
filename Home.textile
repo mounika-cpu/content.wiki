@@ -1,2 +1,1 @@
-Could you please also share a standard user account with data access after login for both users (admin and standard)?
-This will help us validate the role-based access controls effectively during testing.
+For privilege escalation test cases, we need both user roles (admin and standard) to be active at the same time. Kindly share the credentials for a standard user as well
