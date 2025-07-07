@@ -1,8 +1,2 @@
-Hi Team,
-
-During the retest, we verified the three previously unauthenticated API endpoints, and all of them are now inaccessible without a valid session.
-
-We will mark this observation as closed and share the updated report by Monday.
-
-Best regards,
-Ravi Makkena
+Could you please also share a standard user account with data access after login for both users (admin and standard)?
+This will help us validate the role-based access controls effectively during testing.
