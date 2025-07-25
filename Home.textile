@@ -1,2 +1,1 @@
-\\msad\root\turn\apps\MorganStanley\launcher\DEV prod\Go
-\MorganStanleyLauncherProdEQ-Win10.go
+SSL/TLS Configuration Issues: BREACH Vulnerability and Deprecated Cipher Support
