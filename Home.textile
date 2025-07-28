@@ -1,169 +1,93 @@
-print
-echo
-console.log
-System.out.println
-trace
-debug
-logger.debug
-dump
-var_dump
-die
-exit
-alert
-traceback
-log
-logging
-username
-password
-pwd
-admin
-user
-secret
-apikey
-auth
-access_token
-token
-credentials
-pass
-login
-session_start
-setcookie
-cookie
-sessionid
-rememberme
-jwt.decode
-md5
-sha1
-crypt
-base64_encode
-base64_decode
-RC4
-AES_ECB
-cipher
-encryption
-decrypt
-key
-salt
-email
-phone
-dob
-ssn
-aadhar
-pan
-address
-credit_card
-bank
-card_number
-Exception
-throw
-catch
-e.printStackTrace
-debugMode
-exec
-system
-popen
-passthru
-shell_exec
-ProcessBuilder
-Runtime.getRuntime
-child_process
-spawn
-os.system
-select
-insert
-update
-delete
-where
-query
-exec
-rawQuery
-Statement
-execute
-cursor
-db.query
-prepareStatement
-mysqli_query
-eval
-input
-GET
-POST
-request
-$_REQUEST
-$_GET
-$_POST
-document.URL
-location.href
-querySelector
-innerHTML
-outerHTML
-isAdmin
-role
-access
-permission
-userRole
-authorize
-authz
-bypass
-checkAccess
-adminOnly
-document.write
-setTimeout
-setInterval
-Function
-location
-href
-src
-window.name
-localStorage
-sessionStorage
-Content-Security-Policy
-unsafe-inline
-unsafe-eval
-upload
-filename
-file_put_contents
-fwrite
-move_uploaded_file
-open
-read
-file
-path
-directory
-include
-require
-unlink
-save
-file_get_contents
-../
-..\\
-file=
-path=
-readFile
-loadFile
-fetch
-axios
-curl
-http.get
-http.post
-openConnection
-restTemplate
-api_url
-endpoint
-api_key
-access_token
-System.out
-Runtime
-PreparedStatement
-Statement
-Class.forName
-request.getParameter
-$_GET
-$_POST
-mysql_query
-mysqli_query
-header
-setcookie
-subprocess
-os.system
-pickle
-request.GET
+🔶 1. Authentication & Authorization
+ Bypass login using default credentials, hardcoded secrets
+
+ Weak password policies / brute force / lockout bypass
+
+ Broken session management (session fixation, no timeout, predictable IDs)
+
+ Privilege escalation (e.g., read-only user editing securities)
+
+ Role misconfiguration (least privilege violations)
+
+🔶 2. Access Control / Object-Level Security
+ Access another user’s data by modifying security/portfolio ID
+
+ Export/download sensitive reports not meant for current role
+
+ Upload Excel with unauthorized data
+
+ Access restricted screens via URL or interface manipulation
+
+🔶 3. Input Validation & Injection
+ SQL Injection in search fields (Security Lookup, Portfolio Lookup)
+
+ Command Injection in upload/report scripts (via file names or contents)
+
+ XML Injection / XXE if XML input is accepted anywhere
+
+ File path traversal during file upload (bulk upload)
+
+ Formula injection in Excel exports (==cmd|'/C calc'!A0)
+
+🔶 4. File Upload Security
+ Upload arbitrary files or scripts (e.g., .exe, .jsp, .php)
+
+ Bypass template validation for Excel files
+
+ Upload with tampered metadata (e.g., macro-enabled files)
+
+ Test virus/malware upload through file templates
+
+🔶 5. Logging, Monitoring, Debugging
+ Application error messages leaking stack traces or server details
+
+ Debug mode enabled in production
+
+ Audit logs missing for key actions (exception approvals, uploads, etc.)
+
+ Tampering or replaying logs if accessible
+
+🔶 6. Data Protection
+ Sensitive data (client holdings, security IDs, prices) transmitted unencrypted
+
+ Weak or no encryption of attachments or uploaded evidence
+
+ No data retention or purge policies for uploaded artifacts
+
+🔶 7. Business Logic Vulnerabilities
+ Maker-Checker Bypass: Try self-approving fair valuations
+
+ Duplicate Exception Creation: Re-submitting same request multiple times
+
+ Race Conditions: Simultaneous update on same security
+
+ Price Manipulation: Uploading invalid price data and getting it auto-approved
+
+ Incorrect Role Switching: Switching between roles to bypass access control
+
+ Template Tampering: Modify template to inject unauthorized fields/data
+
+🔶 8. Reports & Export Features
+ Unauthorized report generation
+
+ Exported Excel contains hidden PII or data not shown in UI
+
+ Download functionality used to exfiltrate large datasets
+
+ Abuse of report filters to cause DoS or huge exports
+
+🔶 9. Third Party / Dependencies
+ Vulnerable Perl scripts (outdated libraries)
+
+ Win Aurora / .NET dependencies with CVEs
+
+ Hardcoded credentials in scripts or services
+
+🔶 10. Miscellaneous
+ Clipboard data leakage
+
+ UI tampering to expose hidden buttons/options
+
+ Caching of sensitive data in local disk (desktop app)
+
+ Broken file deletion on attachment removal
